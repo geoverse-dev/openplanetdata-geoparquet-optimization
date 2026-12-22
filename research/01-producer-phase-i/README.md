@@ -41,3 +41,7 @@ v0.3 scripts are extracted under `scripts/geoparquet-validation-v0.3/` for
 inspection. Large generated inputs remain external. Argentina raw result bundles
 are still missing; do not label report transcriptions as raw evidence.
 
+`scripts/geoparquet-optimization-validation/prepare-reuse-contributions.py`
+preserves a recovered local preparation variant that reused completed ohsome
+contributions. It is historical evidence, not maintained automation.
+
