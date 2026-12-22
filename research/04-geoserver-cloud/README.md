@@ -8,3 +8,9 @@ Original script in scripts/; run from local environment only. `TILE_OFFSET=4 bas
 
 Limitations: cold reads tens of seconds, geographic jumps costly, no global-scale rendering validation, no production concurrency certification, daily snapshot invalidation unresolved, numeric osm_id alone not compound OSM identity. Screenshot filenames are historical labels, not independent evidence of final revision.
 
+Additional sanitized validation archives and the recorded GWC capabilities are
+under `evidence/`. `configuration/reference/` contains only the relevant tracked
+Compose/build/overlay references recovered from the historical integration
+checkout. It excludes the data directory, security state and secrets and is not
+a standalone deployable distribution.
+

@@ -1,0 +1,19 @@
+<dataStore>
+  <id>DataStoreInfo-01MA015YJWFRB4ZK8CWK9S66GD</id>
+  <name>planet-latest.osm</name>
+  <type>Parquet</type>
+  <enabled>true</enabled>
+  <workspace><id>WorkspaceInfo-01M9ZW23GJZ8KGJ678RE0HAEM8</id></workspace>
+  <connectionParameters class="linked-hash-map">
+    <entry key="geoparquet">https://download.openplanetdata.com/osm/planet/geoparquet/v1/planet-latest.osm.parquet</entry>
+    <entry key="namespace">test</entry>
+    <entry key="fid">osm_id</entry>
+    <entry key="read-strategy">staged</entry>
+    <entry key="spatial-coverings">{"geometry":{"xmin":["bbox","xmin"],"ymin":["bbox","ymin"],"xmax":["bbox","xmax"],"ymax":["bbox","ymax"]}}</entry>
+    <entry key="storage.provider">http</entry>
+    <entry key="storage.caching.enabled">true</entry>
+    <entry key="storage.http.timeout-millis">5000</entry>
+  </connectionParameters>
+  <__default>false</__default>
+  <disableOnConnFailure>false</disableOnConnFailure>
+</dataStore>

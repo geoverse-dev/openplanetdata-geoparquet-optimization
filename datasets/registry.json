@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {"id":"opd-planet-2026-12-15","url":"https://download.openplanetdata.com/osm/planet/geoparquet/v1/planet-latest.osm.parquet","bytes":186757488876,"etag":"\"73e25d0a3734ca638003768218ee1342-5566\"","last_modified":"Tue, 15 Dec 2026 05:07:48 GMT","used_by":["R1-global"],"mutable_url":true},
+    {"id":"opd-planet-2026-12-19","url":"https://download.openplanetdata.com/osm/planet/geoparquet/v1/planet-latest.osm.parquet","bytes":186885240700,"etag":"\"ae9afe046605af577bdd47397f1ef292-5570\"","used_by":["GSC-v64"],"mutable_url":true},
+    {"id":"regional-producer-inputs","scope":"Monaco, Uruguay and Argentina extracts plus generated candidates","location":"external","redistributed":false}
+  ]
+}

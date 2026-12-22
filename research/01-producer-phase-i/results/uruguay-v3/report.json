@@ -1,0 +1,3433 @@
+{
+  "duckdb": "v1.4.4 (Andium) 6ddac802ff",
+  "input": "data-uy/input.parquet",
+  "queries": {
+    "Montevideo": [
+      -56.25,
+      -34.95,
+      -56.1,
+      -34.8
+    ],
+    "Salto": [
+      -58.05,
+      -31.45,
+      -57.9,
+      -31.3
+    ],
+    "Punta_del_Este": [
+      -55.05,
+      -35.0,
+      -54.9,
+      -34.85
+    ],
+    "Durazno": [
+      -56.08,
+      -33.48,
+      -55.93,
+      -33.33
+    ],
+    "regional": [
+      -57.0,
+      -34.9,
+      -55.0,
+      -33.5
+    ],
+    "grid_0_0": [
+      -58.21,
+      -34.735,
+      -58.059999999999995,
+      -34.584999999999994
+    ],
+    "grid_0_1": [
+      -58.21,
+      -34.255,
+      -58.059999999999995,
+      -34.105
+    ],
+    "grid_0_2": [
+      -58.21,
+      -33.775,
+      -58.059999999999995,
+      -33.62499999999999
+    ],
+    "grid_0_3": [
+      -58.21,
+      -33.295,
+      -58.059999999999995,
+      -33.144999999999996
+    ],
+    "grid_0_4": [
+      -58.21,
+      -32.815000000000005,
+      -58.059999999999995,
+      -32.665
+    ],
+    "grid_0_5": [
+      -58.21,
+      -32.335,
+      -58.059999999999995,
+      -32.184999999999995
+    ],
+    "grid_0_6": [
+      -58.21,
+      -31.854999999999997,
+      -58.059999999999995,
+      -31.705
+    ],
+    "grid_0_7": [
+      -58.21,
+      -31.374999999999996,
+      -58.059999999999995,
+      -31.224999999999998
+    ],
+    "grid_0_8": [
+      -58.21,
+      -30.895,
+      -58.059999999999995,
+      -30.745
+    ],
+    "grid_0_9": [
+      -58.21,
+      -30.414999999999996,
+      -58.059999999999995,
+      -30.264999999999997
+    ],
+    "grid_1_0": [
+      -57.68,
+      -34.735,
+      -57.529999999999994,
+      -34.584999999999994
+    ],
+    "grid_1_1": [
+      -57.68,
+      -34.255,
+      -57.529999999999994,
+      -34.105
+    ],
+    "grid_1_2": [
+      -57.68,
+      -33.775,
+      -57.529999999999994,
+      -33.62499999999999
+    ],
+    "grid_1_3": [
+      -57.68,
+      -33.295,
+      -57.529999999999994,
+      -33.144999999999996
+    ],
+    "grid_1_4": [
+      -57.68,
+      -32.815000000000005,
+      -57.529999999999994,
+      -32.665
+    ],
+    "grid_1_5": [
+      -57.68,
+      -32.335,
+      -57.529999999999994,
+      -32.184999999999995
+    ],
+    "grid_1_6": [
+      -57.68,
+      -31.854999999999997,
+      -57.529999999999994,
+      -31.705
+    ],
+    "grid_1_7": [
+      -57.68,
+      -31.374999999999996,
+      -57.529999999999994,
+      -31.224999999999998
+    ],
+    "grid_1_8": [
+      -57.68,
+      -30.895,
+      -57.529999999999994,
+      -30.745
+    ],
+    "grid_1_9": [
+      -57.68,
+      -30.414999999999996,
+      -57.529999999999994,
+      -30.264999999999997
+    ],
+    "grid_2_0": [
+      -57.15,
+      -34.735,
+      -56.99999999999999,
+      -34.584999999999994
+    ],
+    "grid_2_1": [
+      -57.15,
+      -34.255,
+      -56.99999999999999,
+      -34.105
+    ],
+    "grid_2_2": [
+      -57.15,
+      -33.775,
+      -56.99999999999999,
+      -33.62499999999999
+    ],
+    "grid_2_3": [
+      -57.15,
+      -33.295,
+      -56.99999999999999,
+      -33.144999999999996
+    ],
+    "grid_2_4": [
+      -57.15,
+      -32.815000000000005,
+      -56.99999999999999,
+      -32.665
+    ],
+    "grid_2_5": [
+      -57.15,
+      -32.335,
+      -56.99999999999999,
+      -32.184999999999995
+    ],
+    "grid_2_6": [
+      -57.15,
+      -31.854999999999997,
+      -56.99999999999999,
+      -31.705
+    ],
+    "grid_2_7": [
+      -57.15,
+      -31.374999999999996,
+      -56.99999999999999,
+      -31.224999999999998
+    ],
+    "grid_2_8": [
+      -57.15,
+      -30.895,
+      -56.99999999999999,
+      -30.745
+    ],
+    "grid_2_9": [
+      -57.15,
+      -30.414999999999996,
+      -56.99999999999999,
+      -30.264999999999997
+    ],
+    "grid_3_0": [
+      -56.620000000000005,
+      -34.735,
+      -56.47,
+      -34.584999999999994
+    ],
+    "grid_3_1": [
+      -56.620000000000005,
+      -34.255,
+      -56.47,
+      -34.105
+    ],
+    "grid_3_2": [
+      -56.620000000000005,
+      -33.775,
+      -56.47,
+      -33.62499999999999
+    ],
+    "grid_3_3": [
+      -56.620000000000005,
+      -33.295,
+      -56.47,
+      -33.144999999999996
+    ],
+    "grid_3_4": [
+      -56.620000000000005,
+      -32.815000000000005,
+      -56.47,
+      -32.665
+    ],
+    "grid_3_5": [
+      -56.620000000000005,
+      -32.335,
+      -56.47,
+      -32.184999999999995
+    ],
+    "grid_3_6": [
+      -56.620000000000005,
+      -31.854999999999997,
+      -56.47,
+      -31.705
+    ],
+    "grid_3_7": [
+      -56.620000000000005,
+      -31.374999999999996,
+      -56.47,
+      -31.224999999999998
+    ],
+    "grid_3_8": [
+      -56.620000000000005,
+      -30.895,
+      -56.47,
+      -30.745
+    ],
+    "grid_3_9": [
+      -56.620000000000005,
+      -30.414999999999996,
+      -56.47,
+      -30.264999999999997
+    ],
+    "grid_4_0": [
+      -56.09,
+      -34.735,
+      -55.94,
+      -34.584999999999994
+    ],
+    "grid_4_1": [
+      -56.09,
+      -34.255,
+      -55.94,
+      -34.105
+    ],
+    "grid_4_2": [
+      -56.09,
+      -33.775,
+      -55.94,
+      -33.62499999999999
+    ],
+    "grid_4_3": [
+      -56.09,
+      -33.295,
+      -55.94,
+      -33.144999999999996
+    ],
+    "grid_4_4": [
+      -56.09,
+      -32.815000000000005,
+      -55.94,
+      -32.665
+    ],
+    "grid_4_5": [
+      -56.09,
+      -32.335,
+      -55.94,
+      -32.184999999999995
+    ],
+    "grid_4_6": [
+      -56.09,
+      -31.854999999999997,
+      -55.94,
+      -31.705
+    ],
+    "grid_4_7": [
+      -56.09,
+      -31.374999999999996,
+      -55.94,
+      -31.224999999999998
+    ],
+    "grid_4_8": [
+      -56.09,
+      -30.895,
+      -55.94,
+      -30.745
+    ],
+    "grid_4_9": [
+      -56.09,
+      -30.414999999999996,
+      -55.94,
+      -30.264999999999997
+    ],
+    "grid_5_0": [
+      -55.56,
+      -34.735,
+      -55.41,
+      -34.584999999999994
+    ],
+    "grid_5_1": [
+      -55.56,
+      -34.255,
+      -55.41,
+      -34.105
+    ],
+    "grid_5_2": [
+      -55.56,
+      -33.775,
+      -55.41,
+      -33.62499999999999
+    ],
+    "grid_5_3": [
+      -55.56,
+      -33.295,
+      -55.41,
+      -33.144999999999996
+    ],
+    "grid_5_4": [
+      -55.56,
+      -32.815000000000005,
+      -55.41,
+      -32.665
+    ],
+    "grid_5_5": [
+      -55.56,
+      -32.335,
+      -55.41,
+      -32.184999999999995
+    ],
+    "grid_5_6": [
+      -55.56,
+      -31.854999999999997,
+      -55.41,
+      -31.705
+    ],
+    "grid_5_7": [
+      -55.56,
+      -31.374999999999996,
+      -55.41,
+      -31.224999999999998
+    ],
+    "grid_5_8": [
+      -55.56,
+      -30.895,
+      -55.41,
+      -30.745
+    ],
+    "grid_5_9": [
+      -55.56,
+      -30.414999999999996,
+      -55.41,
+      -30.264999999999997
+    ],
+    "grid_6_0": [
+      -55.03,
+      -34.735,
+      -54.879999999999995,
+      -34.584999999999994
+    ],
+    "grid_6_1": [
+      -55.03,
+      -34.255,
+      -54.879999999999995,
+      -34.105
+    ],
+    "grid_6_2": [
+      -55.03,
+      -33.775,
+      -54.879999999999995,
+      -33.62499999999999
+    ],
+    "grid_6_3": [
+      -55.03,
+      -33.295,
+      -54.879999999999995,
+      -33.144999999999996
+    ],
+    "grid_6_4": [
+      -55.03,
+      -32.815000000000005,
+      -54.879999999999995,
+      -32.665
+    ],
+    "grid_6_5": [
+      -55.03,
+      -32.335,
+      -54.879999999999995,
+      -32.184999999999995
+    ],
+    "grid_6_6": [
+      -55.03,
+      -31.854999999999997,
+      -54.879999999999995,
+      -31.705
+    ],
+    "grid_6_7": [
+      -55.03,
+      -31.374999999999996,
+      -54.879999999999995,
+      -31.224999999999998
+    ],
+    "grid_6_8": [
+      -55.03,
+      -30.895,
+      -54.879999999999995,
+      -30.745
+    ],
+    "grid_6_9": [
+      -55.03,
+      -30.414999999999996,
+      -54.879999999999995,
+      -30.264999999999997
+    ],
+    "grid_7_0": [
+      -54.5,
+      -34.735,
+      -54.349999999999994,
+      -34.584999999999994
+    ],
+    "grid_7_1": [
+      -54.5,
+      -34.255,
+      -54.349999999999994,
+      -34.105
+    ],
+    "grid_7_2": [
+      -54.5,
+      -33.775,
+      -54.349999999999994,
+      -33.62499999999999
+    ],
+    "grid_7_3": [
+      -54.5,
+      -33.295,
+      -54.349999999999994,
+      -33.144999999999996
+    ],
+    "grid_7_4": [
+      -54.5,
+      -32.815000000000005,
+      -54.349999999999994,
+      -32.665
+    ],
+    "grid_7_5": [
+      -54.5,
+      -32.335,
+      -54.349999999999994,
+      -32.184999999999995
+    ],
+    "grid_7_6": [
+      -54.5,
+      -31.854999999999997,
+      -54.349999999999994,
+      -31.705
+    ],
+    "grid_7_7": [
+      -54.5,
+      -31.374999999999996,
+      -54.349999999999994,
+      -31.224999999999998
+    ],
+    "grid_7_8": [
+      -54.5,
+      -30.895,
+      -54.349999999999994,
+      -30.745
+    ],
+    "grid_7_9": [
+      -54.5,
+      -30.414999999999996,
+      -54.349999999999994,
+      -30.264999999999997
+    ],
+    "grid_8_0": [
+      -53.97,
+      -34.735,
+      -53.81999999999999,
+      -34.584999999999994
+    ],
+    "grid_8_1": [
+      -53.97,
+      -34.255,
+      -53.81999999999999,
+      -34.105
+    ],
+    "grid_8_2": [
+      -53.97,
+      -33.775,
+      -53.81999999999999,
+      -33.62499999999999
+    ],
+    "grid_8_3": [
+      -53.97,
+      -33.295,
+      -53.81999999999999,
+      -33.144999999999996
+    ],
+    "grid_8_4": [
+      -53.97,
+      -32.815000000000005,
+      -53.81999999999999,
+      -32.665
+    ],
+    "grid_8_5": [
+      -53.97,
+      -32.335,
+      -53.81999999999999,
+      -32.184999999999995
+    ],
+    "grid_8_6": [
+      -53.97,
+      -31.854999999999997,
+      -53.81999999999999,
+      -31.705
+    ],
+    "grid_8_7": [
+      -53.97,
+      -31.374999999999996,
+      -53.81999999999999,
+      -31.224999999999998
+    ],
+    "grid_8_8": [
+      -53.97,
+      -30.895,
+      -53.81999999999999,
+      -30.745
+    ],
+    "grid_8_9": [
+      -53.97,
+      -30.414999999999996,
+      -53.81999999999999,
+      -30.264999999999997
+    ],
+    "grid_9_0": [
+      -53.44,
+      -34.735,
+      -53.28999999999999,
+      -34.584999999999994
+    ],
+    "grid_9_1": [
+      -53.44,
+      -34.255,
+      -53.28999999999999,
+      -34.105
+    ],
+    "grid_9_2": [
+      -53.44,
+      -33.775,
+      -53.28999999999999,
+      -33.62499999999999
+    ],
+    "grid_9_3": [
+      -53.44,
+      -33.295,
+      -53.28999999999999,
+      -33.144999999999996
+    ],
+    "grid_9_4": [
+      -53.44,
+      -32.815000000000005,
+      -53.28999999999999,
+      -32.665
+    ],
+    "grid_9_5": [
+      -53.44,
+      -32.335,
+      -53.28999999999999,
+      -32.184999999999995
+    ],
+    "grid_9_6": [
+      -53.44,
+      -31.854999999999997,
+      -53.28999999999999,
+      -31.705
+    ],
+    "grid_9_7": [
+      -53.44,
+      -31.374999999999996,
+      -53.28999999999999,
+      -31.224999999999998
+    ],
+    "grid_9_8": [
+      -53.44,
+      -30.895,
+      -53.28999999999999,
+      -30.745
+    ],
+    "grid_9_9": [
+      -53.44,
+      -30.414999999999996,
+      -53.28999999999999,
+      -30.264999999999997
+    ]
+  },
+  "variants": {
+    "baseline_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 133836874,
+      "footer_bytes": 56521,
+      "column_chunks": 612,
+      "grid_p95_bytes": 75690524,
+      "seconds": 1.2186735310824588,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.3252553999999996,
+        6.140763899999996
+      ],
+      "montevideo_bytes": 69124077,
+      "grid_mean_bytes": 42976869.18,
+      "grid_median_bytes": 40873531.0,
+      "named_mean_bytes": 65958728.4
+    },
+    "baseline_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 131328161,
+      "footer_bytes": 31143,
+      "column_chunks": 333,
+      "grid_p95_bytes": 82215449,
+      "seconds": 1.3060963029274717,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.7444905000000048,
+        6.446818200000003
+      ],
+      "montevideo_bytes": 73911195,
+      "grid_mean_bytes": 52390930.73,
+      "grid_median_bytes": 52873957.0,
+      "named_mean_bytes": 71772546
+    },
+    "baseline_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 130013693,
+      "footer_bytes": 16453,
+      "column_chunks": 171,
+      "grid_p95_bytes": 100739919,
+      "seconds": 1.3243198299314827,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.4508711000000005,
+        7.352709599999997
+      ],
+      "montevideo_bytes": 75741872,
+      "grid_mean_bytes": 60571450.76,
+      "grid_median_bytes": 71296721.0,
+      "named_mean_bytes": 77556100
+    },
+    "baseline_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 129160750,
+      "footer_bytes": 9003,
+      "column_chunks": 90,
+      "grid_p95_bytes": 119665628,
+      "seconds": 1.1918936100555584,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        4.0702438,
+        8.131414849999999
+      ],
+      "montevideo_bytes": 75190333,
+      "grid_mean_bytes": 74544956.72,
+      "grid_median_bytes": 92792177.0,
+      "named_mean_bytes": 81111575.4
+    },
+    "baseline_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 128689190,
+      "footer_bytes": 4866,
+      "column_chunks": 45,
+      "grid_p95_bytes": 128675813,
+      "seconds": 1.9127641218947247,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        8.6984147,
+        10.153467099999997
+      ],
+      "montevideo_bytes": 74876215,
+      "grid_mean_bytes": 82378258.4,
+      "grid_median_bytes": 106359899.0,
+      "named_mean_bytes": 90692822.4
+    },
+    "hilbert_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 123570573,
+      "footer_bytes": 56632,
+      "column_chunks": 612,
+      "grid_p95_bytes": 37666145,
+      "seconds": 1.177035080967471,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.7907290000000025,
+        0.5168663500000008
+      ],
+      "montevideo_bytes": 46009772,
+      "grid_mean_bytes": 26912160.31,
+      "grid_median_bytes": 27006672.5,
+      "named_mean_bytes": 46321090.6
+    },
+    "hilbert_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 122112097,
+      "footer_bytes": 31310,
+      "column_chunks": 333,
+      "grid_p95_bytes": 50005590,
+      "seconds": 1.2229648650391027,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.4247793999999985,
+        1.003249799999999
+      ],
+      "montevideo_bytes": 67516504,
+      "grid_mean_bytes": 36579911.57,
+      "grid_median_bytes": 36057028.0,
+      "named_mean_bytes": 59462702
+    },
+    "hilbert_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 121135855,
+      "footer_bytes": 16685,
+      "column_chunks": 171,
+      "grid_p95_bytes": 71876358,
+      "seconds": 1.212801972986199,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.617824899999995,
+        1.5059551000000013
+      ],
+      "montevideo_bytes": 84822892,
+      "grid_mean_bytes": 50048980.8,
+      "grid_median_bytes": 51977280.0,
+      "named_mean_bytes": 72970974.4
+    },
+    "hilbert_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 120512964,
+      "footer_bytes": 9034,
+      "column_chunks": 90,
+      "grid_p95_bytes": 97464698,
+      "seconds": 1.2452559730736539,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        4.319603899999997,
+        3.3759093999999976
+      ],
+      "montevideo_bytes": 106333089,
+      "grid_mean_bytes": 67278896.07,
+      "grid_median_bytes": 58624038.0,
+      "named_mean_bytes": 91102948.6
+    },
+    "hilbert_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 120215872,
+      "footer_bytes": 4833,
+      "column_chunks": 45,
+      "grid_p95_bytes": 105137143,
+      "seconds": 1.7384848440997303,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        8.3544354,
+        7.7591610999999965
+      ],
+      "montevideo_bytes": 120203552,
+      "grid_mean_bytes": 90277948.24,
+      "grid_median_bytes": 83285386.0,
+      "named_mean_bytes": 106793355.2
+    },
+    "hilbert_large_last_0.1_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 125344668,
+      "footer_bytes": 56354,
+      "column_chunks": 612,
+      "grid_p95_bytes": 26175259,
+      "seconds": 1.3977549379924312,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.5632894499999992,
+        0.3142983500000014
+      ],
+      "montevideo_bytes": 41734788,
+      "grid_mean_bytes": 21166459.61,
+      "grid_median_bytes": 20674852.0,
+      "named_mean_bytes": 37567332.2
+    },
+    "hilbert_large_last_0.1_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 124007264,
+      "footer_bytes": 31268,
+      "column_chunks": 333,
+      "grid_p95_bytes": 31561657,
+      "seconds": 1.501776014920324,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.1062954999999945,
+        0.5079488999999953
+      ],
+      "montevideo_bytes": 43510927,
+      "grid_mean_bytes": 23569237.98,
+      "grid_median_bytes": 23028102.0,
+      "named_mean_bytes": 40728581.4
+    },
+    "hilbert_large_last_0.1_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 123133794,
+      "footer_bytes": 16666,
+      "column_chunks": 171,
+      "grid_p95_bytes": 42045266,
+      "seconds": 1.3672927640145645,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.129082700000005,
+        0.7746919000000005
+      ],
+      "montevideo_bytes": 62652316,
+      "grid_mean_bytes": 30476683.35,
+      "grid_median_bytes": 31078235.0,
+      "named_mean_bytes": 49902319.6
+    },
+    "hilbert_large_last_0.1_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 122572560,
+      "footer_bytes": 8987,
+      "column_chunks": 90,
+      "grid_p95_bytes": 61093826,
+      "seconds": 1.2693743689451367,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.8395480999999982,
+        1.4251261000000035
+      ],
+      "montevideo_bytes": 94060681,
+      "grid_mean_bytes": 41030360.17,
+      "grid_median_bytes": 37767868.0,
+      "named_mean_bytes": 62945988.6
+    },
+    "hilbert_large_last_0.1_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 122296752,
+      "footer_bytes": 4824,
+      "column_chunks": 45,
+      "grid_p95_bytes": 86728595,
+      "seconds": 1.6812440960202366,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        3.5524382999999986,
+        4.3749511000000005
+      ],
+      "montevideo_bytes": 93858522,
+      "grid_mean_bytes": 67371226.38,
+      "grid_median_bytes": 58302676.0,
+      "named_mean_bytes": 87010724.8
+    },
+    "baseline_large_last_0.1_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 133848624,
+      "footer_bytes": 56472,
+      "column_chunks": 612,
+      "grid_p95_bytes": 37096559,
+      "seconds": 1.3894611770519987,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.1316905499999983,
+        5.02897205
+      ],
+      "montevideo_bytes": 44923931,
+      "grid_mean_bytes": 22981193.03,
+      "grid_median_bytes": 21027905.0,
+      "named_mean_bytes": 44870388.8
+    },
+    "baseline_large_last_0.1_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 131576580,
+      "footer_bytes": 31106,
+      "column_chunks": 333,
+      "grid_p95_bytes": 36849246,
+      "seconds": 1.4085290839429945,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.17938780000000065,
+        6.206479999999999
+      ],
+      "montevideo_bytes": 46004329,
+      "grid_mean_bytes": 24644314.81,
+      "grid_median_bytes": 22897766.0,
+      "named_mean_bytes": 45677027.8
+    },
+    "baseline_large_last_0.1_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 130306745,
+      "footer_bytes": 16449,
+      "column_chunks": 171,
+      "grid_p95_bytes": 38564389,
+      "seconds": 1.4267522720620036,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.3617202000000006,
+        6.504655700000001
+      ],
+      "montevideo_bytes": 48067257,
+      "grid_mean_bytes": 26703034.83,
+      "grid_median_bytes": 24065959.5,
+      "named_mean_bytes": 47677245.4
+    },
+    "baseline_large_last_0.1_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 129465125,
+      "footer_bytes": 8943,
+      "column_chunks": 90,
+      "grid_p95_bytes": 51202762,
+      "seconds": 1.4920700780348852,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.6614786499999994,
+        7.445110050000002
+      ],
+      "montevideo_bytes": 53495908,
+      "grid_mean_bytes": 36208646.43,
+      "grid_median_bytes": 33748587.0,
+      "named_mean_bytes": 55424909.2
+    },
+    "baseline_large_last_0.1_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 129037429,
+      "footer_bytes": 4840,
+      "column_chunks": 45,
+      "grid_p95_bytes": 80843600,
+      "seconds": 1.7633226299658418,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.1741019000000037,
+        8.0685344
+      ],
+      "montevideo_bytes": 71374199,
+      "grid_mean_bytes": 54775455.2,
+      "grid_median_bytes": 61550984.0,
+      "named_mean_bytes": 81264160.8
+    },
+    "hilbert_large_last_0.25_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 124404647,
+      "footer_bytes": 56505,
+      "column_chunks": 612,
+      "grid_p95_bytes": 21463111,
+      "seconds": 1.324809156008996,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.6541674999999962,
+        0.3439893999999981
+      ],
+      "montevideo_bytes": 37130409,
+      "grid_mean_bytes": 16316886.24,
+      "grid_median_bytes": 16102741.0,
+      "named_mean_bytes": 33331094.6
+    },
+    "hilbert_large_last_0.25_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 122998398,
+      "footer_bytes": 31346,
+      "column_chunks": 333,
+      "grid_p95_bytes": 28347916,
+      "seconds": 1.3561533089959994,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.2354097999999993,
+        0.5417597000000001
+      ],
+      "montevideo_bytes": 42818293,
+      "grid_mean_bytes": 19298187.78,
+      "grid_median_bytes": 18693002.0,
+      "named_mean_bytes": 38424632.4
+    },
+    "hilbert_large_last_0.25_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 122118679,
+      "footer_bytes": 16674,
+      "column_chunks": 171,
+      "grid_p95_bytes": 39869806,
+      "seconds": 1.3279723089653999,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.1440053000000034,
+        0.832864200000003
+      ],
+      "montevideo_bytes": 55430370,
+      "grid_mean_bytes": 26235401.43,
+      "grid_median_bytes": 26298924.0,
+      "named_mean_bytes": 44660761
+    },
+    "hilbert_large_last_0.25_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 121536210,
+      "footer_bytes": 8987,
+      "column_chunks": 90,
+      "grid_p95_bytes": 48275026,
+      "seconds": 1.3119865159969777,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.8333113999999995,
+        1.8391650000000013
+      ],
+      "montevideo_bytes": 69476597,
+      "grid_mean_bytes": 36151790.85,
+      "grid_median_bytes": 36162558.0,
+      "named_mean_bytes": 53558612
+    },
+    "hilbert_large_last_0.25_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 121255881,
+      "footer_bytes": 4824,
+      "column_chunks": 45,
+      "grid_p95_bytes": 85209244,
+      "seconds": 1.6943016840377823,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        3.5903768000000014,
+        4.574162699999999
+      ],
+      "montevideo_bytes": 90951338,
+      "grid_mean_bytes": 64582106.58,
+      "grid_median_bytes": 54917012.0,
+      "named_mean_bytes": 84647332.8
+    },
+    "baseline_large_last_0.25_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 133613558,
+      "footer_bytes": 56427,
+      "column_chunks": 612,
+      "grid_p95_bytes": 45330871,
+      "seconds": 1.3769785619806498,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.24381084999999558,
+        5.0266506500000006
+      ],
+      "montevideo_bytes": 43386206,
+      "grid_mean_bytes": 20721623.25,
+      "grid_median_bytes": 18905253.0,
+      "named_mean_bytes": 44194099.6
+    },
+    "baseline_large_last_0.25_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 131186015,
+      "footer_bytes": 31124,
+      "column_chunks": 333,
+      "grid_p95_bytes": 45183711,
+      "seconds": 1.3603280039969832,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.27057860000000034,
+        6.206479999999999
+      ],
+      "montevideo_bytes": 40848232,
+      "grid_mean_bytes": 22417363.51,
+      "grid_median_bytes": 20724265.0,
+      "named_mean_bytes": 43934473
+    },
+    "baseline_large_last_0.25_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 129869225,
+      "footer_bytes": 16483,
+      "column_chunks": 171,
+      "grid_p95_bytes": 48346406,
+      "seconds": 1.3279827629448846,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.4256525000000053,
+        6.504655700000001
+      ],
+      "montevideo_bytes": 42925808,
+      "grid_mean_bytes": 24550407.12,
+      "grid_median_bytes": 22471972.0,
+      "named_mean_bytes": 46874934.4
+    },
+    "baseline_large_last_0.25_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 129032773,
+      "footer_bytes": 8977,
+      "column_chunks": 90,
+      "grid_p95_bytes": 61403755,
+      "seconds": 1.306363815907389,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.7824294500000022,
+        7.557326949999997
+      ],
+      "montevideo_bytes": 48641987,
+      "grid_mean_bytes": 36638607.13,
+      "grid_median_bytes": 34372254.0,
+      "named_mean_bytes": 55386467
+    },
+    "baseline_large_last_0.25_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 128566510,
+      "footer_bytes": 4850,
+      "column_chunks": 45,
+      "grid_p95_bytes": 98900833,
+      "seconds": 1.7789956979686394,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.2536793999999958,
+        8.0685344
+      ],
+      "montevideo_bytes": 67864790,
+      "grid_mean_bytes": 56370604.4,
+      "grid_median_bytes": 58882731.0,
+      "named_mean_bytes": 82893592.2
+    },
+    "hilbert_large_last_0.5_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 123784329,
+      "footer_bytes": 56592,
+      "column_chunks": 612,
+      "grid_p95_bytes": 19945958,
+      "seconds": 1.3337289179908112,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.7191182999999981,
+        0.4143058499999981
+      ],
+      "montevideo_bytes": 35726461,
+      "grid_mean_bytes": 14152787.5,
+      "grid_median_bytes": 13805060.5,
+      "named_mean_bytes": 31798264
+    },
+    "hilbert_large_last_0.5_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 122340648,
+      "footer_bytes": 31366,
+      "column_chunks": 333,
+      "grid_p95_bytes": 27472830,
+      "seconds": 1.332601457950659,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.287134799999997,
+        0.581159900000003
+      ],
+      "montevideo_bytes": 40491418,
+      "grid_mean_bytes": 17476193.21,
+      "grid_median_bytes": 16419205.0,
+      "named_mean_bytes": 36240082.4
+    },
+    "hilbert_large_last_0.5_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 121424519,
+      "footer_bytes": 16694,
+      "column_chunks": 171,
+      "grid_p95_bytes": 37858428,
+      "seconds": 1.287035673041828,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.1440053000000034,
+        0.8848741999999987
+      ],
+      "montevideo_bytes": 53149955,
+      "grid_mean_bytes": 25192673.86,
+      "grid_median_bytes": 24163495.0,
+      "named_mean_bytes": 43783534.6
+    },
+    "hilbert_large_last_0.5_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 120801509,
+      "footer_bytes": 9001,
+      "column_chunks": 90,
+      "grid_p95_bytes": 55985502,
+      "seconds": 1.2866244820179418,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.8627024,
+        1.9568529000000012
+      ],
+      "montevideo_bytes": 67341780,
+      "grid_mean_bytes": 34771629.68,
+      "grid_median_bytes": 33818020.0,
+      "named_mean_bytes": 54268069
+    },
+    "hilbert_large_last_0.5_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 120530283,
+      "footer_bytes": 4823,
+      "column_chunks": 45,
+      "grid_p95_bytes": 84237995,
+      "seconds": 1.7251344049582258,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        3.712531900000002,
+        4.574162699999999
+      ],
+      "montevideo_bytes": 89309463,
+      "grid_mean_bytes": 63141078.56,
+      "grid_median_bytes": 53029485.0,
+      "named_mean_bytes": 83327066.8
+    },
+    "baseline_large_last_0.5_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 133321405,
+      "footer_bytes": 56558,
+      "column_chunks": 612,
+      "grid_p95_bytes": 48435575,
+      "seconds": 1.3874956640647724,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.41881455000000045,
+        5.024367900000001
+      ],
+      "montevideo_bytes": 44332010,
+      "grid_mean_bytes": 21572687.63,
+      "grid_median_bytes": 19406319.0,
+      "named_mean_bytes": 45921301.2
+    },
+    "baseline_large_last_0.5_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 130865386,
+      "footer_bytes": 31209,
+      "column_chunks": 333,
+      "grid_p95_bytes": 46435431,
+      "seconds": 1.2644443709868938,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.4860799,
+        6.354289899999998
+      ],
+      "montevideo_bytes": 44499788,
+      "grid_mean_bytes": 23011145.73,
+      "grid_median_bytes": 21192164.0,
+      "named_mean_bytes": 45672890.2
+    },
+    "baseline_large_last_0.5_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 129552658,
+      "footer_bytes": 16509,
+      "column_chunks": 171,
+      "grid_p95_bytes": 45826814,
+      "seconds": 1.2659448919584975,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.6190323000000006,
+        6.504655700000001
+      ],
+      "montevideo_bytes": 46563601,
+      "grid_mean_bytes": 26031350.32,
+      "grid_median_bytes": 26313266.0,
+      "named_mean_bytes": 47608311.8
+    },
+    "baseline_large_last_0.5_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 128702401,
+      "footer_bytes": 8987,
+      "column_chunks": 90,
+      "grid_p95_bytes": 59116813,
+      "seconds": 1.3926031759474427,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.9124986000000028,
+        7.557326949999997
+      ],
+      "montevideo_bytes": 46191152,
+      "grid_mean_bytes": 34413443.6,
+      "grid_median_bytes": 32292753.5,
+      "named_mean_bytes": 53274038.6
+    },
+    "baseline_large_last_0.5_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 128237960,
+      "footer_bytes": 4864,
+      "column_chunks": 45,
+      "grid_p95_bytes": 97500386,
+      "seconds": 1.8288716910174116,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.379157499999998,
+        8.0685344
+      ],
+      "montevideo_bytes": 65987175,
+      "grid_mean_bytes": 54695694.5,
+      "grid_median_bytes": 57627703.0,
+      "named_mean_bytes": 81551312.8
+    },
+    "hilbert_large_last_1_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 123413469,
+      "footer_bytes": 56541,
+      "column_chunks": 612,
+      "grid_p95_bytes": 20235310,
+      "seconds": 1.2783285240875557,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.7191182999999981,
+        0.4418478499999985
+      ],
+      "montevideo_bytes": 36877081,
+      "grid_mean_bytes": 13359436.94,
+      "grid_median_bytes": 12554189.0,
+      "named_mean_bytes": 31403080.4
+    },
+    "hilbert_large_last_1_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 121944228,
+      "footer_bytes": 31340,
+      "column_chunks": 333,
+      "grid_p95_bytes": 29615788,
+      "seconds": 1.3764633469982073,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.287134799999997,
+        0.9113404000000003
+      ],
+      "montevideo_bytes": 41160212,
+      "grid_mean_bytes": 16993011.23,
+      "grid_median_bytes": 15646788.0,
+      "named_mean_bytes": 37542906.6
+    },
+    "hilbert_large_last_1_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 121019315,
+      "footer_bytes": 16654,
+      "column_chunks": 171,
+      "grid_p95_bytes": 44164835,
+      "seconds": 1.3450179789215326,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.286060600000006,
+        1.1172161000000003
+      ],
+      "montevideo_bytes": 51683104,
+      "grid_mean_bytes": 24909074.98,
+      "grid_median_bytes": 22867663.0,
+      "named_mean_bytes": 45458522
+    },
+    "hilbert_large_last_1_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 120412010,
+      "footer_bytes": 9013,
+      "column_chunks": 90,
+      "grid_p95_bytes": 59443391,
+      "seconds": 1.3623649920336902,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        3.094495799999997,
+        2.1097437000000028
+      ],
+      "montevideo_bytes": 65990280,
+      "grid_mean_bytes": 34782863.85,
+      "grid_median_bytes": 32409674.0,
+      "named_mean_bytes": 55926765.6
+    },
+    "hilbert_large_last_1_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 120130063,
+      "footer_bytes": 4823,
+      "column_chunks": 45,
+      "grid_p95_bytes": 83732137,
+      "seconds": 1.8064930679975078,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        3.938018900000003,
+        4.843139699999998
+      ],
+      "montevideo_bytes": 88395759,
+      "grid_mean_bytes": 62912783.26,
+      "grid_median_bytes": 52010143.0,
+      "named_mean_bytes": 82571997.6
+    },
+    "baseline_large_last_1_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 133466416,
+      "footer_bytes": 56614,
+      "column_chunks": 612,
+      "grid_p95_bytes": 49048456,
+      "seconds": 1.2725626159226522,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.5660170000000022,
+        5.086325399999998
+      ],
+      "montevideo_bytes": 44907283,
+      "grid_mean_bytes": 24882456.4,
+      "grid_median_bytes": 25647296.0,
+      "named_mean_bytes": 47393116
+    },
+    "baseline_large_last_1_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 130953005,
+      "footer_bytes": 31209,
+      "column_chunks": 333,
+      "grid_p95_bytes": 48215171,
+      "seconds": 1.3760818090522662,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.8561301000000014,
+        6.354289899999998
+      ],
+      "montevideo_bytes": 43293050,
+      "grid_mean_bytes": 26681401.75,
+      "grid_median_bytes": 25434940.0,
+      "named_mean_bytes": 48821638.8
+    },
+    "baseline_large_last_1_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 129662958,
+      "footer_bytes": 16503,
+      "column_chunks": 171,
+      "grid_p95_bytes": 50886352,
+      "seconds": 1.3691907780012116,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.0705387000000002,
+        6.504655700000001
+      ],
+      "montevideo_bytes": 45386659,
+      "grid_mean_bytes": 30202057.7,
+      "grid_median_bytes": 25602997.0,
+      "named_mean_bytes": 52105059.2
+    },
+    "baseline_large_last_1_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 128768015,
+      "footer_bytes": 9001,
+      "column_chunks": 90,
+      "grid_p95_bytes": 68094732,
+      "seconds": 1.4108772419858724,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.3547216499999983,
+        7.6577066999999985
+      ],
+      "montevideo_bytes": 44979779,
+      "grid_mean_bytes": 39514256.55,
+      "grid_median_bytes": 37496860.5,
+      "named_mean_bytes": 54849847.4
+    },
+    "baseline_large_last_1_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 128279124,
+      "footer_bytes": 4864,
+      "column_chunks": 45,
+      "grid_p95_bytes": 96781928,
+      "seconds": 1.8504182860488072,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.8306201999999985,
+        8.0685344
+      ],
+      "montevideo_bytes": 64917701,
+      "grid_mean_bytes": 60859614.5,
+      "grid_median_bytes": 57122961.0,
+      "named_mean_bytes": 80842260
+    },
+    "hilbert_large_last_2_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 123528150,
+      "footer_bytes": 56665,
+      "column_chunks": 612,
+      "grid_p95_bytes": 23203507,
+      "seconds": 1.303337246994488,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.7907290000000025,
+        0.5168663500000008
+      ],
+      "montevideo_bytes": 38408696,
+      "grid_mean_bytes": 14623794.75,
+      "grid_median_bytes": 15159290.0,
+      "named_mean_bytes": 33585228.4
+    },
+    "hilbert_large_last_2_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 122076361,
+      "footer_bytes": 31325,
+      "column_chunks": 333,
+      "grid_p95_bytes": 34880715,
+      "seconds": 1.238994972081855,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.4247793999999985,
+        1.003249799999999
+      ],
+      "montevideo_bytes": 48689744,
+      "grid_mean_bytes": 20149599.22,
+      "grid_median_bytes": 18563092.0,
+      "named_mean_bytes": 40934659
+    },
+    "hilbert_large_last_2_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 121090430,
+      "footer_bytes": 16670,
+      "column_chunks": 171,
+      "grid_p95_bytes": 53932341,
+      "seconds": 1.3062661080621183,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.3730216000000013,
+        1.5059551000000013
+      ],
+      "montevideo_bytes": 56255302,
+      "grid_mean_bytes": 28920515.79,
+      "grid_median_bytes": 25029897.0,
+      "named_mean_bytes": 49027892.2
+    },
+    "hilbert_large_last_2_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 120476352,
+      "footer_bytes": 9013,
+      "column_chunks": 90,
+      "grid_p95_bytes": 72772553,
+      "seconds": 1.271062192041427,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        3.562379400000001,
+        2.4719078000000003
+      ],
+      "montevideo_bytes": 64676465,
+      "grid_mean_bytes": 43956230.01,
+      "grid_median_bytes": 44608140.0,
+      "named_mean_bytes": 62337478.8
+    },
+    "hilbert_large_last_2_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 120192886,
+      "footer_bytes": 4823,
+      "column_chunks": 45,
+      "grid_p95_bytes": 105112231,
+      "seconds": 1.761884695966728,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        4.627890999999998,
+        5.584087099999998
+      ],
+      "montevideo_bytes": 87522503,
+      "grid_mean_bytes": 75727582.74,
+      "grid_median_bytes": 83290734.0,
+      "named_mean_bytes": 86278209.6
+    },
+    "baseline_large_last_2_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 133794709,
+      "footer_bytes": 56555,
+      "column_chunks": 612,
+      "grid_p95_bytes": 69367063,
+      "seconds": 1.2533536000410095,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.9792369499999971,
+        5.239226599999997
+      ],
+      "montevideo_bytes": 66627728,
+      "grid_mean_bytes": 35060711.76,
+      "grid_median_bytes": 31568073.0,
+      "named_mean_bytes": 60705617.6
+    },
+    "baseline_large_last_2_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 131266893,
+      "footer_bytes": 31203,
+      "column_chunks": 333,
+      "grid_p95_bytes": 72961222,
+      "seconds": 1.3142550099873915,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.3423601000000005,
+        6.354289899999998
+      ],
+      "montevideo_bytes": 64719820,
+      "grid_mean_bytes": 39005921.55,
+      "grid_median_bytes": 33916588.0,
+      "named_mean_bytes": 64405475.6
+    },
+    "baseline_large_last_2_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 129946064,
+      "footer_bytes": 16507,
+      "column_chunks": 171,
+      "grid_p95_bytes": 75091819,
+      "seconds": 1.3350544630084187,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.7444632999999996,
+        6.6603175000000014
+      ],
+      "montevideo_bytes": 69589216,
+      "grid_mean_bytes": 44976734.45,
+      "grid_median_bytes": 42575015.0,
+      "named_mean_bytes": 71215520.4
+    },
+    "baseline_large_last_2_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 129083645,
+      "footer_bytes": 8985,
+      "column_chunks": 90,
+      "grid_p95_bytes": 107521345,
+      "seconds": 1.3551389370113611,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.063106249999997,
+        7.6577066999999985
+      ],
+      "montevideo_bytes": 75903870,
+      "grid_mean_bytes": 57571019.48,
+      "grid_median_bytes": 45971384.0,
+      "named_mean_bytes": 79310985.2
+    },
+    "baseline_large_last_2_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 128592138,
+      "footer_bytes": 4864,
+      "column_chunks": 45,
+      "grid_p95_bytes": 128578763,
+      "seconds": 1.8450922119664028,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.736929499999995,
+        8.0912389
+      ],
+      "montevideo_bytes": 96006252,
+      "grid_mean_bytes": 81773166.3,
+      "grid_median_bytes": 64895003.5,
+      "named_mean_bytes": 107565047.6
+    },
+    "hilbert_size_classes_15360": {
+      "rows": 1111286,
+      "row_groups": 68,
+      "file_bytes": 128367208,
+      "footer_bytes": 56451,
+      "column_chunks": 612,
+      "grid_p95_bytes": 58207284,
+      "seconds": 1.4783996309852228,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        0.5413317000000006,
+        0.3184239499999997
+      ],
+      "montevideo_bytes": 76478726,
+      "grid_mean_bytes": 46051216.09,
+      "grid_median_bytes": 38835068.0,
+      "named_mean_bytes": 65547044.4
+    },
+    "hilbert_size_classes_30720": {
+      "rows": 1111286,
+      "row_groups": 37,
+      "file_bytes": 127273156,
+      "footer_bytes": 31526,
+      "column_chunks": 333,
+      "grid_p95_bytes": 59306735,
+      "seconds": 1.585876835975796,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        1.407425400000001,
+        0.534403300000001
+      ],
+      "montevideo_bytes": 78393234,
+      "grid_mean_bytes": 53986241.44,
+      "grid_median_bytes": 53550923.0,
+      "named_mean_bytes": 69636731.8
+    },
+    "hilbert_size_classes_61440": {
+      "rows": 1111286,
+      "row_groups": 19,
+      "file_bytes": 126416264,
+      "footer_bytes": 16505,
+      "column_chunks": 171,
+      "grid_p95_bytes": 68209202,
+      "seconds": 1.622139398008585,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.113627600000001,
+        0.7812313000000017
+      ],
+      "montevideo_bytes": 84713798,
+      "grid_mean_bytes": 61921930.62,
+      "grid_median_bytes": 62993726.0,
+      "named_mean_bytes": 78243179
+    },
+    "hilbert_size_classes_122880": {
+      "rows": 1111286,
+      "row_groups": 10,
+      "file_bytes": 125935078,
+      "footer_bytes": 9084,
+      "column_chunks": 90,
+      "grid_p95_bytes": 77884251,
+      "seconds": 1.5445786190684885,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        2.914886450000001,
+        1.4995987499999988
+      ],
+      "montevideo_bytes": 98261342,
+      "grid_mean_bytes": 70567985.3,
+      "grid_median_bytes": 67792314.0,
+      "named_mean_bytes": 85096400.4
+    },
+    "hilbert_size_classes_245760": {
+      "rows": 1111286,
+      "row_groups": 5,
+      "file_bytes": 125635760,
+      "footer_bytes": 4791,
+      "column_chunks": 45,
+      "grid_p95_bytes": 94900842,
+      "seconds": 1.993070212076418,
+      "integrity": "passed",
+      "geo": {
+        "version": "1.0.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point",
+              "LineString",
+              "Polygon",
+              "MultiPoint",
+              "MultiLineString",
+              "MultiPolygon",
+              "GeometryCollection"
+            ],
+            "bbox": [
+              -62.6039376,
+              -41.231776,
+              -38.6474365,
+              -18.3309679
+            ]
+          }
+        }
+      },
+      "missing_bbox_stats": 0,
+      "median_span": [
+        4.051003299999998,
+        3.9939751
+      ],
+      "montevideo_bytes": 107366478,
+      "grid_mean_bytes": 83239699.51,
+      "grid_median_bytes": 74999470.0,
+      "named_mean_bytes": 95906822
+    }
+  }
+}

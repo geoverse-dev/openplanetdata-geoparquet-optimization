@@ -1,0 +1,85 @@
+{
+  "baseline": {
+    "rows": 10830,
+    "row_groups": 1,
+    "candidate_groups": 1,
+    "candidate_rows": 10830,
+    "candidate_compressed_bytes": 1078902,
+    "missing_bbox_stats": 0,
+    "median_span": [
+      0.4077028999999994,
+      0.456846800000001
+    ],
+    "file_bytes": 1082303,
+    "seconds": 0.09034835698548704,
+    "geo": {
+      "version": "1.0.0",
+      "primary_column": "geometry",
+      "columns": {
+        "geometry": {
+          "encoding": "WKB",
+          "geometry_types": [
+            "Point",
+            "LineString",
+            "Polygon",
+            "MultiPoint",
+            "MultiLineString",
+            "MultiPolygon",
+            "GeometryCollection"
+          ],
+          "bbox": [
+            7.2081882,
+            43.3026367,
+            7.6158911,
+            43.7594835
+          ]
+        }
+      }
+    }
+  },
+  "optimized": {
+    "rows": 10830,
+    "row_groups": 1,
+    "candidate_groups": 1,
+    "candidate_rows": 10830,
+    "candidate_compressed_bytes": 1046052,
+    "missing_bbox_stats": 0,
+    "median_span": [
+      0.4077028999999994,
+      0.456846800000001
+    ],
+    "file_bytes": 1049450,
+    "seconds": 0.09707087697461247,
+    "geo": {
+      "version": "1.0.0",
+      "primary_column": "geometry",
+      "columns": {
+        "geometry": {
+          "encoding": "WKB",
+          "geometry_types": [
+            "Point",
+            "LineString",
+            "Polygon",
+            "MultiPoint",
+            "MultiLineString",
+            "MultiPolygon",
+            "GeometryCollection"
+          ],
+          "bbox": [
+            7.2081882,
+            43.3026367,
+            7.6158911,
+            43.7594835
+          ]
+        }
+      }
+    }
+  },
+  "integrity": "passed",
+  "query_bbox": [
+    7.4,
+    43.72,
+    7.43,
+    43.75
+  ]
+}

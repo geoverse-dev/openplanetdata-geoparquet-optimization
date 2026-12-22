@@ -1,0 +1,43 @@
+x-parquetry-environment: &parquetry-environment
+  JAVA_OPTS: "-Xlog:aot -XshowSettings:system -Xmx6g"
+  IO_TILEVERSE_CACHE_DATA_MAXSIZE: 2GiB
+  IO_TILEVERSE_CACHE_DATA_MAXREADSIZE: 256MiB
+  LOGGING_LEVEL_IO_TILEVERSE_PARQUETRY: DEBUG
+  LOGGING_LEVEL_IO_TILEVERSE: DEBUG
+
+x-parquetry-limits: &parquetry-limits
+  resources:
+    limits:
+      cpus: "2.0"
+      memory: 8G
+
+services:
+  wfs:
+    image: geoservercloud/geoserver-cloud-wfs:parquetry-local
+    build:
+      context: .
+      dockerfile: parquetry/Dockerfile
+      args:
+        BASE_IMAGE: geoservercloud/geoserver-cloud-wfs:${TAG}
+    environment: *parquetry-environment
+    deploy: *parquetry-limits
+
+  wms:
+    image: geoservercloud/geoserver-cloud-wms:parquetry-local
+    build:
+      context: .
+      dockerfile: parquetry/Dockerfile
+      args:
+        BASE_IMAGE: geoservercloud/geoserver-cloud-wms:${TAG}
+    environment: *parquetry-environment
+    deploy: *parquetry-limits
+
+  gwc:
+    image: geoservercloud/geoserver-cloud-gwc:parquetry-local
+    build:
+      context: .
+      dockerfile: parquetry/Dockerfile
+      args:
+        BASE_IMAGE: geoservercloud/geoserver-cloud-gwc:${TAG}
+    environment: *parquetry-environment
+    deploy: *parquetry-limits

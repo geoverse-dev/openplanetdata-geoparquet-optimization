@@ -1,0 +1,12 @@
+<style>
+  <id>StyleInfo-parquetry-osm-benchmark</id>
+  <name>osm-benchmark</name>
+  <workspace>
+    <id>WorkspaceInfo-01M9ZW23GJZ8KGJ678RE0HAEM8</id>
+  </workspace>
+  <format>sld</format>
+  <languageVersion>
+    <version>1.0.0</version>
+  </languageVersion>
+  <filename>osm-benchmark.sld</filename>
+</style>

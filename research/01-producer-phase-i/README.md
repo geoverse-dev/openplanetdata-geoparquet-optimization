@@ -34,5 +34,10 @@ Controlled Argentina HTTP tests: DuckDB bbox 1.719 → 0.372 s; Parquetry IDs 4.
 - `scripts/`: extracted historical bundles, unmodified; version names retained even when internal filenames differ.
 - `archives/`: original ZIPs. Delta installers are historical proposals, not instructions to reapply to current upstream.
 
-Raw regional JSON/CSV result bundles are not present in this kickoff. The report preserves their measured summaries and reproduction commands. Do not label the report transcription as raw evidence.
+Recovered compact evidence is now under `evidence/` and `results/`: the v0.3
+archive, v8/v9 quick-run archives, Monaco and Uruguay reports, query tables,
+row-group tables, large-geometry tables and the Uruguay-v3 ranking. Historical
+v0.3 scripts are extracted under `scripts/geoparquet-validation-v0.3/` for
+inspection. Large generated inputs remain external. Argentina raw result bundles
+are still missing; do not label report transcriptions as raw evidence.
 
