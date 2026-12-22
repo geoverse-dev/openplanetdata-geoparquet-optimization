@@ -15,3 +15,9 @@ source checkouts, Maven build trees and duplicate extracted directories are not.
 
 P0 preparation, P1 V6.3 screening, P2 strategy screening, P3 V6.4 default screening, P3.1 confirmatory three-fork JMH, P4 reactor, P4.1 upstream parity. See results/ for recomputed tables and evidence/ for original archives. Confirmatory shuffled +0.48% time, -0.07% allocation; JTS app-side +3.25% time, +2.44% allocation. No material regression demonstrated in these two cases. Reactor exception reproduced upstream; not fully green. A3 deferred. No new tests or builds executed for this archive.
 
+Recovered evidence also includes sanitized spatial-scale, geographic-jump,
+warm-concurrency, CPU-profile, static-audit and earlier functional archives plus
+historical wrappers under `scripts/historical/`. They are preserved for audit,
+not endorsed as safe current automation. Exploratory service timings must not be
+presented as controlled JMH results or production scalability certification.
+

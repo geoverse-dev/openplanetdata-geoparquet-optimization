@@ -1,0 +1,4 @@
+6a5b16a90e77e5296c7cb899c3fe6b2b5c9c1242bff4dbd7809faeb47c80b78d  <GEOSERVER_CLOUD>/compose/parquetry/runtime/artifacts/parquetry-catalog.jar
+3302c1405e2a7a4dc72c0db92b52f3d5f2680f60e4b306021e73715924be14e0  <GEOSERVER_CLOUD>/compose/parquetry/runtime/artifacts/parquetry-core.jar
+13c73ba1fd81f00410d0da061ec6e783990724e78ba8ed4cd08ee2d03844ec4e  <GEOSERVER_CLOUD>/compose/parquetry/runtime/artifacts/parquetry-format.jar
+437b9fdfe9ba17acb7627db55041f46983eda7b126275b7fd9f6f66eeee1ae51  <GEOSERVER_CLOUD>/compose/parquetry/runtime/artifacts/parquetry-geotools.jar

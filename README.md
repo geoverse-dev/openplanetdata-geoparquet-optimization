@@ -12,10 +12,12 @@ Research and engineering record for efficient remote access to planet-scale Open
 
 Original archives are preserved; extracted scripts and derived Markdown/CSV are explicitly distinguished. [Evidence inventory](EVIDENCE.md) lists provenance and missing items. [Decisions](decisions/README.md), [reproducibility](docs/reproducibility.md) and the [publication checklist](docs/evidence-publication-checklist.md) govern future additions. The separate reader benchmark repository remains canonical for its code and runs.
 
+For a compact reconstruction of the work, see the [engineering history](docs/engineering-history.md), [source-version ledger](docs/source-versions.md), [experiment index](experiments/README.md), [dataset registry](datasets/README.md), and [reproducibility matrix](REPRODUCIBILITY_MATRIX.md). Reproduction guides describe historical procedures; they are not an instruction to rerun expensive planet-scale work automatically.
+
 ## How to navigate this repository
 
 - Start with the workstream table above and open the corresponding `README.md`.
-- Use `EVIDENCE.md` to locate source artifacts, verify provenance and identify
+- Use `EVIDENCE.md` and the [recovery ledger](EVIDENCE_PROVENANCE.md) to locate source artifacts, verify provenance and identify
   material that is still external or missing.
 - Use `SHA256SUMS` to verify the exact repository copy of every artifact.
 - Use `decisions/README.md` for accepted engineering conclusions and `ROADMAP.md`

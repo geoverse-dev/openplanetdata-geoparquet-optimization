@@ -59,32 +59,29 @@ Evidence files copied from available conversation attachments; ZIP integrity che
 | wms-tandil-final-1.webp | 106500 | 33f19b6555543b3bcd73fc5c804522bccf25f2627a39ab9dd6a9a1901f9a7f46 |
 | wms-tandil-final-2.webp | 106500 | 33f19b6555543b3bcd73fc5c804522bccf25f2627a39ab9dd6a9a1901f9a7f46 |
 
-## Available locally, pending curation
+## Recovered during consolidation
 
-- `<LOCAL_EVIDENCE>/geoparquet-validation`: producer-side analyses that led to
-  the `feature/geoparquet-spatial-optimization` proposal and upstream
-  OpenPlanetData OSM PR #15.
-- `<LOCAL_EVIDENCE>/parquetry`: Parquetry runs against the OpenPlanetData OSM
-  GeoParquet and the associated scale, jump, concurrency, profiling, functional
-  and GeoServer Cloud validation artifacts.
-- Producer regional `report.json`, `ranking.csv`, query and row-group tables.
-- Producer archives `geoparquet-validation-v0.3.zip` and
-  `results-v8-quick.zip`; the latter contains the raw quick-run report,
-  ranking, trials, HTTP requests, query-integrity check and operator metrics.
-- Parquetry spatial-scale, geographic-jumps, Monaco and concurrency archives,
-  profiling output, benchmark wrappers and additional functional/audit packages.
-- Cross-reader raw OSM benchmark runs and their packaged reports.
-- `parquetry-benchmark-source.zip`, a historical snapshot of the separate reader
-  benchmark. Its canonical source remains the benchmark repository, so the ZIP
-  should not be duplicated here unless needed strictly as provenance.
+- Producer v0.3, v8 and v9 archives plus compact Monaco/Uruguay results are under
+  `research/01-producer-phase-i/`.
+- Sanitized quick/features/thematic/four-configuration reader run packages are
+  under `research/02-reader-benchmarks/evidence/runs/`.
+- Spatial-scale, geographic-jump, warm-concurrency, profiling, audit and
+  functional Parquetry evidence plus historical wrappers are under
+  `research/03-parquetry/`.
+- Additional WFS/WMS/WMTS archives, capabilities and a restricted configuration
+  reference are under `research/04-geoserver-cloud/`.
 
-These files have not yet been copied into this repository. Heavy generated
-Parquet, PBF, build output and duplicate extracted directories should remain
-external.
+Heavy generated Parquet/PBF, RocksDB state, Maven output, duplicate trees and
+service runtime/security state remain external by design. The historical
+`parquetry-benchmark-source.zip` was not duplicated because the Git repository
+is canonical.
 
 ## Still missing / external
 
-`results-v9-quick-03.zip`, the original planet footer, the V6.3 integrated
-archive and the final V6.3 audit archive were not located in the initial local
-inventory. Do not fabricate them.
+The original planet footer, Argentina raw result bundle, V6.3 integrated archive
+and final V6.3 audit archive were not located. Do not fabricate them.
+
+The table above predates the expanded recovery. `SHA256SUMS` is the authoritative
+complete hash inventory for every current repository file; directory-specific
+READMEs and `docs/evidence-recovery.md` describe provenance and sanitation.
 
