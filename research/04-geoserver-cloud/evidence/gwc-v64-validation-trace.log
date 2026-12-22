@@ -1,0 +1,190 @@
++ set -uo pipefail
++ BASE=http://localhost:9090/geoserver/cloud
++ LAYER=test:planet-latest.osm
++ STYLE=test:osm-benchmark
++ BBOX=-59.135,-37.325,-59.125,-37.315
++ PAC=-140.005,-30.005,-139.995,-29.995
+++ date -u +%Y%m%dT%H%M%SZ
++ STAMP=20261219T180643Z
+++ mktemp -d /tmp/parquetry-validation-20261219T180643Z-XXXXXX
++ OUT=/tmp/parquetry-validation-20261219T180643Z-XaWyov
++ ZIP=<USER_HOME>/tmp/parquetry/parquetry-validation-20261219T180643Z.zip
++ for cmd in curl python3 docker zip sha256sum
++ command -v curl
++ for cmd in curl python3 docker zip sha256sum
++ command -v python3
++ for cmd in curl python3 docker zip sha256sum
++ command -v docker
++ for cmd in curl python3 docker zip sha256sum
++ command -v zip
++ for cmd in curl python3 docker zip sha256sum
++ command -v sha256sum
+++ date -u +%Y-%m-%dT%H:%M:%SZ
++ START=2026-12-19T18:06:43Z
++ mkdir -p /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses /tmp/parquetry-validation-20261219T180643Z-XaWyov/logs
++ printf 'test\tservice\thttp\tseconds\tbytes\tfeatures\tcache\tstatus\n'
++ FAIL=0
++ snapshot before
++ docker ps -a
++ docker stats --no-stream
++ curl -sS -I --max-time 30 https://download.openplanetdata.com/osm/planet/geoparquet/v1/planet-latest.osm.parquet
++ MX=22016
++ MY=40100
++ wmts gwc-A-first 22016 40100
++ request gwc-A-first WMTS http://localhost:9090/geoserver/cloud/gwc/service/wmts png 256 --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22016 --data-urlencode TILEROW=40100
++ local name=gwc-A-first service=WMTS url=http://localhost:9090/geoserver/cloud/gwc/service/wmts ext=png expected=256
++ shift 5
++ local body=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-first.png hdr=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-first.headers metrics rc=0 result
++ echo '=== gwc-A-first ==='
+=== gwc-A-first ===
+++ curl -sS --max-time 300 -G http://localhost:9090/geoserver/cloud/gwc/service/wmts -D /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-first.headers -o /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-first.png -w '%{http_code}\t%{time_total}\t%{size_download}' --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22016 --data-urlencode TILEROW=40100
++ metrics='200	54.375980	19819'
+++ python3 - /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-first.png /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-first.headers png 256 0 '200	54.375980	19819'
++ result='200	54.375980	19819		MISS	PASS'
++ printf '%s\t%s\t%s\n' gwc-A-first WMTS '200	54.375980	19819		MISS	PASS'
++ tee -a /tmp/parquetry-validation-20261219T180643Z-XaWyov/results.tsv
+gwc-A-first	WMTS	200	54.375980	19819		MISS	PASS
++ [[ 200	54.375980	19819		MISS	PASS == *\	\P\A\S\S ]]
++ wmts gwc-A-repeat 22016 40100
++ request gwc-A-repeat WMTS http://localhost:9090/geoserver/cloud/gwc/service/wmts png 256 --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22016 --data-urlencode TILEROW=40100
++ local name=gwc-A-repeat service=WMTS url=http://localhost:9090/geoserver/cloud/gwc/service/wmts ext=png expected=256
++ shift 5
++ local body=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-repeat.png hdr=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-repeat.headers metrics rc=0 result
++ echo '=== gwc-A-repeat ==='
+=== gwc-A-repeat ===
+++ curl -sS --max-time 300 -G http://localhost:9090/geoserver/cloud/gwc/service/wmts -D /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-repeat.headers -o /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-repeat.png -w '%{http_code}\t%{time_total}\t%{size_download}' --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22016 --data-urlencode TILEROW=40100
++ metrics='200	0.010516	19819'
+++ python3 - /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-repeat.png /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-repeat.headers png 256 0 '200	0.010516	19819'
++ result='200	0.010516	19819		HIT	PASS'
++ printf '%s\t%s\t%s\n' gwc-A-repeat WMTS '200	0.010516	19819		HIT	PASS'
++ tee -a /tmp/parquetry-validation-20261219T180643Z-XaWyov/results.tsv
+gwc-A-repeat	WMTS	200	0.010516	19819		HIT	PASS
++ [[ 200	0.010516	19819		HIT	PASS == *\	\P\A\S\S ]]
++ wmts gwc-B-first 22017 40100
++ request gwc-B-first WMTS http://localhost:9090/geoserver/cloud/gwc/service/wmts png 256 --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22017 --data-urlencode TILEROW=40100
++ local name=gwc-B-first service=WMTS url=http://localhost:9090/geoserver/cloud/gwc/service/wmts ext=png expected=256
++ shift 5
++ local body=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-first.png hdr=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-first.headers metrics rc=0 result
++ echo '=== gwc-B-first ==='
+=== gwc-B-first ===
+++ curl -sS --max-time 300 -G http://localhost:9090/geoserver/cloud/gwc/service/wmts -D /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-first.headers -o /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-first.png -w '%{http_code}\t%{time_total}\t%{size_download}' --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22017 --data-urlencode TILEROW=40100
++ metrics='200	0.008621	24230'
+++ python3 - /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-first.png /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-first.headers png 256 0 '200	0.008621	24230'
++ result='200	0.008621	24230		HIT	PASS'
++ printf '%s\t%s\t%s\n' gwc-B-first WMTS '200	0.008621	24230		HIT	PASS'
++ tee -a /tmp/parquetry-validation-20261219T180643Z-XaWyov/results.tsv
+gwc-B-first	WMTS	200	0.008621	24230		HIT	PASS
++ [[ 200	0.008621	24230		HIT	PASS == *\	\P\A\S\S ]]
++ wmts gwc-B-repeat 22017 40100
++ request gwc-B-repeat WMTS http://localhost:9090/geoserver/cloud/gwc/service/wmts png 256 --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22017 --data-urlencode TILEROW=40100
++ local name=gwc-B-repeat service=WMTS url=http://localhost:9090/geoserver/cloud/gwc/service/wmts ext=png expected=256
++ shift 5
++ local body=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-repeat.png hdr=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-repeat.headers metrics rc=0 result
++ echo '=== gwc-B-repeat ==='
+=== gwc-B-repeat ===
+++ curl -sS --max-time 300 -G http://localhost:9090/geoserver/cloud/gwc/service/wmts -D /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-repeat.headers -o /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-repeat.png -w '%{http_code}\t%{time_total}\t%{size_download}' --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22017 --data-urlencode TILEROW=40100
++ metrics='200	0.007366	24230'
+++ python3 - /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-repeat.png /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-B-repeat.headers png 256 0 '200	0.007366	24230'
++ result='200	0.007366	24230		HIT	PASS'
++ printf '%s\t%s\t%s\n' gwc-B-repeat WMTS '200	0.007366	24230		HIT	PASS'
++ tee -a /tmp/parquetry-validation-20261219T180643Z-XaWyov/results.tsv
+gwc-B-repeat	WMTS	200	0.007366	24230		HIT	PASS
++ [[ 200	0.007366	24230		HIT	PASS == *\	\P\A\S\S ]]
++ wmts gwc-C-first 22020 40100
++ request gwc-C-first WMTS http://localhost:9090/geoserver/cloud/gwc/service/wmts png 256 --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22020 --data-urlencode TILEROW=40100
++ local name=gwc-C-first service=WMTS url=http://localhost:9090/geoserver/cloud/gwc/service/wmts ext=png expected=256
++ shift 5
++ local body=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-first.png hdr=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-first.headers metrics rc=0 result
++ echo '=== gwc-C-first ==='
+=== gwc-C-first ===
+++ curl -sS --max-time 300 -G http://localhost:9090/geoserver/cloud/gwc/service/wmts -D /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-first.headers -o /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-first.png -w '%{http_code}\t%{time_total}\t%{size_download}' --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22020 --data-urlencode TILEROW=40100
++ metrics='200	3.001531	5416'
+++ python3 - /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-first.png /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-first.headers png 256 0 '200	3.001531	5416'
++ result='200	3.001531	5416		MISS	PASS'
++ printf '%s\t%s\t%s\n' gwc-C-first WMTS '200	3.001531	5416		MISS	PASS'
++ tee -a /tmp/parquetry-validation-20261219T180643Z-XaWyov/results.tsv
+gwc-C-first	WMTS	200	3.001531	5416		MISS	PASS
++ [[ 200	3.001531	5416		MISS	PASS == *\	\P\A\S\S ]]
++ wmts gwc-C-repeat 22020 40100
++ request gwc-C-repeat WMTS http://localhost:9090/geoserver/cloud/gwc/service/wmts png 256 --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22020 --data-urlencode TILEROW=40100
++ local name=gwc-C-repeat service=WMTS url=http://localhost:9090/geoserver/cloud/gwc/service/wmts ext=png expected=256
++ shift 5
++ local body=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-repeat.png hdr=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-repeat.headers metrics rc=0 result
++ echo '=== gwc-C-repeat ==='
+=== gwc-C-repeat ===
+++ curl -sS --max-time 300 -G http://localhost:9090/geoserver/cloud/gwc/service/wmts -D /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-repeat.headers -o /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-repeat.png -w '%{http_code}\t%{time_total}\t%{size_download}' --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22020 --data-urlencode TILEROW=40100
++ metrics='200	0.008110	5416'
+++ python3 - /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-repeat.png /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-C-repeat.headers png 256 0 '200	0.008110	5416'
++ result='200	0.008110	5416		HIT	PASS'
++ printf '%s\t%s\t%s\n' gwc-C-repeat WMTS '200	0.008110	5416		HIT	PASS'
++ tee -a /tmp/parquetry-validation-20261219T180643Z-XaWyov/results.tsv
+gwc-C-repeat	WMTS	200	0.008110	5416		HIT	PASS
++ [[ 200	0.008110	5416		HIT	PASS == *\	\P\A\S\S ]]
++ wmts gwc-A-final 22016 40100
++ request gwc-A-final WMTS http://localhost:9090/geoserver/cloud/gwc/service/wmts png 256 --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22016 --data-urlencode TILEROW=40100
++ local name=gwc-A-final service=WMTS url=http://localhost:9090/geoserver/cloud/gwc/service/wmts ext=png expected=256
++ shift 5
++ local body=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-final.png hdr=/tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-final.headers metrics rc=0 result
++ echo '=== gwc-A-final ==='
+=== gwc-A-final ===
+++ curl -sS --max-time 300 -G http://localhost:9090/geoserver/cloud/gwc/service/wmts -D /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-final.headers -o /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-final.png -w '%{http_code}\t%{time_total}\t%{size_download}' --data-urlencode SERVICE=WMTS --data-urlencode VERSION=1.0.0 --data-urlencode REQUEST=GetTile --data-urlencode LAYER=test:planet-latest.osm --data-urlencode STYLE=test:osm-benchmark --data-urlencode FORMAT=image/png --data-urlencode TILEMATRIXSET=EPSG:900913 --data-urlencode TILEMATRIX=EPSG:900913:16 --data-urlencode TILECOL=22016 --data-urlencode TILEROW=40100
++ metrics='200	0.008932	19819'
+++ python3 - /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-final.png /tmp/parquetry-validation-20261219T180643Z-XaWyov/responses/gwc-A-final.headers png 256 0 '200	0.008932	19819'
++ result='200	0.008932	19819		HIT	PASS'
++ printf '%s\t%s\t%s\n' gwc-A-final WMTS '200	0.008932	19819		HIT	PASS'
++ tee -a /tmp/parquetry-validation-20261219T180643Z-XaWyov/results.tsv
+gwc-A-final	WMTS	200	0.008932	19819		HIT	PASS
++ [[ 200	0.008932	19819		HIT	PASS == *\	\P\A\S\S ]]
++ snapshot after
++ docker ps -a
++ docker stats --no-stream
++ for service in wfs wms gwc
+++ docker ps -a --filter label=com.docker.compose.service=wfs --format '{{.Names}}'
+++ grep '^gscloud_datadir-'
+++ head -1
++ c=gscloud_datadir-wfs-1
++ c=gscloud_datadir-wfs-1
++ docker logs --since 2026-12-19T18:06:43Z gscloud_datadir-wfs-1
++ docker inspect --format '{{.Name}} {{.Image}} {{.State.Status}} {{.HostConfig.Memory}} {{if .State.Health}}{{.State.Health.Status}}{{end}}' gscloud_datadir-wfs-1
++ for service in wfs wms gwc
+++ docker ps -a --filter label=com.docker.compose.service=wms --format '{{.Names}}'
+++ grep '^gscloud_datadir-'
+++ head -1
++ c=gscloud_datadir-wms-1
++ c=gscloud_datadir-wms-1
++ docker logs --since 2026-12-19T18:06:43Z gscloud_datadir-wms-1
++ docker inspect --format '{{.Name}} {{.Image}} {{.State.Status}} {{.HostConfig.Memory}} {{if .State.Health}}{{.State.Health.Status}}{{end}}' gscloud_datadir-wms-1
++ for service in wfs wms gwc
+++ docker ps -a --filter label=com.docker.compose.service=gwc --format '{{.Names}}'
+++ grep '^gscloud_datadir-'
+++ head -1
++ c=gscloud_datadir-gwc-1
++ c=gscloud_datadir-gwc-1
++ docker logs --since 2026-12-19T18:06:43Z gscloud_datadir-gwc-1
++ docker inspect --format '{{.Name}} {{.Image}} {{.State.Status}} {{.HostConfig.Memory}} {{if .State.Health}}{{.State.Health.Status}}{{end}}' gscloud_datadir-gwc-1
++ curl -sS -I --max-time 30 https://download.openplanetdata.com/osm/planet/geoparquet/v1/planet-latest.osm.parquet
++ cd /tmp/parquetry-validation-20261219T180643Z-XaWyov
++ sort -z
++ find responses -type f '(' -name '*.png' -o -name '*.gml' ')' -print0
++ xargs -0 -r sha256sum
++ python3 - /tmp/parquetry-validation-20261219T180643Z-XaWyov
+Repeated response checks (byte equality is diagnostic, not semantic equality):
+gwc-A-first / gwc-A-repeat: bytes_equal=True features=/
+gwc-A-first / gwc-A-final: bytes_equal=True features=/
+gwc-B-first / gwc-B-repeat: bytes_equal=True features=/
+gwc-C-first / gwc-C-repeat: bytes_equal=True features=/
+gwc-A-first: MISS
+gwc-A-repeat: HIT
+gwc-B-first: HIT
+gwc-B-repeat: HIT
+gwc-C-first: MISS
+gwc-C-repeat: HIT
+gwc-A-final: HIT
+Public endpoint ETag before="ae9afe046605af577bdd47397f1ef292-5570" after="ae9afe046605af577bdd47397f1ef292-5570"; stable=True
++ cd /tmp/parquetry-validation-20261219T180643Z-XaWyov
++ zip -q -r <USER_HOME>/tmp/parquetry/parquetry-validation-20261219T180643Z.zip .
++ echo 'Results: <USER_HOME>/tmp/parquetry/parquetry-validation-20261219T180643Z.zip'
+Results: <USER_HOME>/tmp/parquetry/parquetry-validation-20261219T180643Z.zip
++ echo 'Raw results: /tmp/parquetry-validation-20261219T180643Z-XaWyov'
+Raw results: /tmp/parquetry-validation-20261219T180643Z-XaWyov
++ exit 0

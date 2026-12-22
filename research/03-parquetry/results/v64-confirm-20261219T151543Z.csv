@@ -1,0 +1,5 @@
+Source JSON,Benchmark,Parameters,Score,Unit,Allocation B/op,Forks,Warmups,Measurements
+shuffled-v64.json,SpatialPruningBenchmark.bboxIntersectsRead,"{""geometrySize"": ""SMALL"", ""layout"": ""SHUFFLED"", ""smoke"": ""false""}",3.6452612615848308,ms/op,2553851.7074674247,3,5,5
+app-side-upstream.json,JtsSpatialFilterBenchmark.query,"{""geometrySize"": ""SMALL"", ""layout"": ""CLUSTERED"", ""mode"": ""APP_SIDE_FILTER"", ""output"": ""WKB"", ""selectivity"": ""HIGH"", ""smoke"": ""false""}",3.300387305733136,ms/op,12654107.663583605,3,5,5
+shuffled-upstream.json,SpatialPruningBenchmark.bboxIntersectsRead,"{""geometrySize"": ""SMALL"", ""layout"": ""SHUFFLED"", ""smoke"": ""false""}",3.627927709811244,ms/op,2555640.2592342827,3,5,5
+app-side-v64.json,JtsSpatialFilterBenchmark.query,"{""geometrySize"": ""SMALL"", ""layout"": ""CLUSTERED"", ""mode"": ""APP_SIDE_FILTER"", ""output"": ""WKB"", ""selectivity"": ""HIGH"", ""smoke"": ""false""}",3.4077692904722086,ms/op,12962695.79906029,3,5,5

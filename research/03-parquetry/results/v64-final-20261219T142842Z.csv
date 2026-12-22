@@ -1,0 +1,49 @@
+Source JSON,Benchmark,Parameters,Score,Unit,Allocation B/op,Forks,Warmups,Measurements
+filter-tier-upstream.json,FilterTierBenchmark.pointLookup,"{""smoke"": ""false"", ""tiers"": ""RECORD_ONLY""}",3.9103771374491436,ms/op,2385375.7416210263,1,2,5
+filter-tier-upstream.json,FilterTierBenchmark.pointLookup,"{""smoke"": ""false"", ""tiers"": ""COLUMN_INDEX""}",0.14967439270711075,ms/op,452899.1694223823,1,2,5
+filter-tier-upstream.json,FilterTierBenchmark.pointLookup,"{""smoke"": ""false"", ""tiers"": ""ALL""}",0.10347683655307097,ms/op,252451.46061101294,1,2,5
+spatial-pruning-v64.json,SpatialPruningBenchmark.bboxIntersectsRead,"{""geometrySize"": ""SMALL"", ""layout"": ""CLUSTERED"", ""smoke"": ""false""}",1.6906523113851406,ms/op,551502.4012472278,1,2,5
+spatial-pruning-v64.json,SpatialPruningBenchmark.bboxIntersectsRead,"{""geometrySize"": ""SMALL"", ""layout"": ""SHUFFLED"", ""smoke"": ""false""}",3.9132700849818973,ms/op,5460766.618215388,1,2,5
+jts-spatial-upstream.json,JtsSpatialFilterBenchmark.query,"{""geometrySize"": ""SMALL"", ""layout"": ""CLUSTERED"", ""mode"": ""BBOX_ONLY"", ""output"": ""WKB"", ""selectivity"": ""HIGH"", ""smoke"": ""false""}",2.2729820814055124,ms/op,783384.8755691596,1,2,5
+jts-spatial-upstream.json,JtsSpatialFilterBenchmark.query,"{""geometrySize"": ""SMALL"", ""layout"": ""CLUSTERED"", ""mode"": ""IN_CORE_GATE"", ""output"": ""WKB"", ""selectivity"": ""HIGH"", ""smoke"": ""false""}",3.1725262692585123,ms/op,18867158.081861697,1,2,5
+jts-spatial-upstream.json,JtsSpatialFilterBenchmark.query,"{""geometrySize"": ""SMALL"", ""layout"": ""CLUSTERED"", ""mode"": ""APP_SIDE_FILTER"", ""output"": ""WKB"", ""selectivity"": ""HIGH"", ""smoke"": ""false""}",3.2679711822578,ms/op,12503437.783800412,1,2,5
+count-upstream.json,CountBenchmark.optimizedCount,"{""path"": ""RESIDUAL"", ""smoke"": ""false""}",1329.3016472828535,us/op,1318717.4645486434,1,2,5
+count-upstream.json,CountBenchmark.readCountBaseline,"{""path"": ""RESIDUAL"", ""smoke"": ""false""}",9915.406729583421,us/op,22935172.80501758,1,2,5
+jts-spatial-v64.json,JtsSpatialFilterBenchmark.query,"{""geometrySize"": ""SMALL"", ""layout"": ""CLUSTERED"", ""mode"": ""BBOX_ONLY"", ""output"": ""WKB"", ""selectivity"": ""HIGH"", ""smoke"": ""false""}",2.3153170462499184,ms/op,784365.0984332298,1,2,5
+jts-spatial-v64.json,JtsSpatialFilterBenchmark.query,"{""geometrySize"": ""SMALL"", ""layout"": ""CLUSTERED"", ""mode"": ""IN_CORE_GATE"", ""output"": ""WKB"", ""selectivity"": ""HIGH"", ""smoke"": ""false""}",3.3626225106674092,ms/op,21718474.051159434,1,2,5
+jts-spatial-v64.json,JtsSpatialFilterBenchmark.query,"{""geometrySize"": ""SMALL"", ""layout"": ""CLUSTERED"", ""mode"": ""APP_SIDE_FILTER"", ""output"": ""WKB"", ""selectivity"": ""HIGH"", ""smoke"": ""false""}",3.444849122706777,ms/op,17627026.75048518,1,2,5
+spatial-gate-v64.json,SpatialGateBenchmark.read,"{""gate"": ""off"", ""geometrySize"": ""SMALL"", ""passRate"": ""HIGH"", ""smoke"": ""false"", ""width"": ""16""}",3.6352191528315827,ms/op,5107804.000038075,1,2,5
+spatial-gate-v64.json,SpatialGateBenchmark.read,"{""gate"": ""off"", ""geometrySize"": ""SMALL"", ""passRate"": ""LOW"", ""smoke"": ""false"", ""width"": ""16""}",3.4598013909538303,ms/op,5108897.517391744,1,2,5
+spatial-gate-v64.json,SpatialGateBenchmark.read,"{""gate"": ""on"", ""geometrySize"": ""SMALL"", ""passRate"": ""HIGH"", ""smoke"": ""false"", ""width"": ""16""}",3.8519920967368906,ms/op,7710303.249457294,1,2,5
+spatial-gate-v64.json,SpatialGateBenchmark.read,"{""gate"": ""on"", ""geometrySize"": ""SMALL"", ""passRate"": ""LOW"", ""smoke"": ""false"", ""width"": ""16""}",2.0977473676583855,ms/op,2378157.404497645,1,2,5
+spatial-gate-upstream.json,SpatialGateBenchmark.read,"{""gate"": ""off"", ""geometrySize"": ""SMALL"", ""passRate"": ""HIGH"", ""smoke"": ""false"", ""width"": ""16""}",3.5750541979989614,ms/op,7284691.342587486,1,2,5
+spatial-gate-upstream.json,SpatialGateBenchmark.read,"{""gate"": ""off"", ""geometrySize"": ""SMALL"", ""passRate"": ""LOW"", ""smoke"": ""false"", ""width"": ""16""}",3.611464845844239,ms/op,7277311.694093572,1,2,5
+spatial-gate-upstream.json,SpatialGateBenchmark.read,"{""gate"": ""on"", ""geometrySize"": ""SMALL"", ""passRate"": ""HIGH"", ""smoke"": ""false"", ""width"": ""16""}",3.784314732013832,ms/op,7707244.397646221,1,2,5
+spatial-gate-upstream.json,SpatialGateBenchmark.read,"{""gate"": ""on"", ""geometrySize"": ""SMALL"", ""passRate"": ""LOW"", ""smoke"": ""false"", ""width"": ""16""}",2.10157246864596,ms/op,2374645.100676003,1,2,5
+page-pruning-v64.json,PagePruningBenchmark.filteredRead,"{""layout"": ""SORTED"", ""smoke"": ""false"", ""useColumnIndex"": ""true""}",0.5714202637525005,ms/op,1326475.1285285898,1,2,5
+page-pruning-v64.json,PagePruningBenchmark.filteredRead,"{""layout"": ""SORTED"", ""smoke"": ""false"", ""useColumnIndex"": ""false""}",11.350248607464987,ms/op,2910928.974597658,1,2,5
+page-pruning-v64.json,PagePruningBenchmark.filteredRead,"{""layout"": ""SHUFFLED"", ""smoke"": ""false"", ""useColumnIndex"": ""true""}",35.95466954818296,ms/op,4973426.2496240605,1,2,5
+page-pruning-v64.json,PagePruningBenchmark.filteredRead,"{""layout"": ""SHUFFLED"", ""smoke"": ""false"", ""useColumnIndex"": ""false""}",35.925321128063345,ms/op,4435882.0133515615,1,2,5
+page-pruning-upstream.json,PagePruningBenchmark.filteredRead,"{""layout"": ""SORTED"", ""smoke"": ""false"", ""useColumnIndex"": ""true""}",0.5785913992713285,ms/op,1326170.9550633107,1,2,5
+page-pruning-upstream.json,PagePruningBenchmark.filteredRead,"{""layout"": ""SORTED"", ""smoke"": ""false"", ""useColumnIndex"": ""false""}",11.394180840663285,ms/op,2813081.2121298467,1,2,5
+page-pruning-upstream.json,PagePruningBenchmark.filteredRead,"{""layout"": ""SHUFFLED"", ""smoke"": ""false"", ""useColumnIndex"": ""true""}",36.02774097106174,ms/op,5008344.787240828,1,2,5
+page-pruning-upstream.json,PagePruningBenchmark.filteredRead,"{""layout"": ""SHUFFLED"", ""smoke"": ""false"", ""useColumnIndex"": ""false""}",35.763346556954886,ms/op,4430601.294235589,1,2,5
+filter-tier-v64.json,FilterTierBenchmark.pointLookup,"{""smoke"": ""false"", ""tiers"": ""RECORD_ONLY""}",3.9629866057844056,ms/op,2446473.5276150554,1,2,5
+filter-tier-v64.json,FilterTierBenchmark.pointLookup,"{""smoke"": ""false"", ""tiers"": ""COLUMN_INDEX""}",0.15573900219990128,ms/op,452899.15579906467,1,2,5
+filter-tier-v64.json,FilterTierBenchmark.pointLookup,"{""smoke"": ""false"", ""tiers"": ""ALL""}",0.10363945955161868,ms/op,253182.82483785116,1,2,5
+count-v64.json,CountBenchmark.optimizedCount,"{""path"": ""RESIDUAL"", ""smoke"": ""false""}",1305.0975316576275,us/op,1320091.4676796955,1,2,5
+count-v64.json,CountBenchmark.readCountBaseline,"{""path"": ""RESIDUAL"", ""smoke"": ""false""}",10410.574107595947,us/op,22946359.64418001,1,2,5
+decode-v64.json,DecodeBenchmark.decode,"{""nullable"": ""false"", ""scenario"": ""INT32_PLAIN"", ""smoke"": ""false""}",1.0284507871063926,ms/op,369023.7087858745,1,2,5
+decode-v64.json,DecodeBenchmark.decode,"{""nullable"": ""false"", ""scenario"": ""INT64_PLAIN"", ""smoke"": ""false""}",2.005341222415943,ms/op,384236.7763842145,1,2,5
+decode-v64.json,DecodeBenchmark.decode,"{""nullable"": ""false"", ""scenario"": ""INT32_DICTIONARY"", ""smoke"": ""false""}",6.487402667097619,ms/op,390609.84020916466,1,2,5
+decode-v64.json,DecodeBenchmark.decode,"{""nullable"": ""true"", ""scenario"": ""INT32_PLAIN"", ""smoke"": ""false""}",6.6944414220835515,ms/op,442337.8083371025,1,2,5
+decode-v64.json,DecodeBenchmark.decode,"{""nullable"": ""true"", ""scenario"": ""INT64_PLAIN"", ""smoke"": ""false""}",7.998829621837793,ms/op,436500.73463438917,1,2,5
+decode-v64.json,DecodeBenchmark.decode,"{""nullable"": ""true"", ""scenario"": ""INT32_DICTIONARY"", ""smoke"": ""false""}",9.911551975428305,ms/op,461457.1830542989,1,2,5
+decode-upstream.json,DecodeBenchmark.decode,"{""nullable"": ""false"", ""scenario"": ""INT32_PLAIN"", ""smoke"": ""false""}",1.0304132559685137,ms/op,371649.66033997806,1,2,5
+decode-upstream.json,DecodeBenchmark.decode,"{""nullable"": ""false"", ""scenario"": ""INT64_PLAIN"", ""smoke"": ""false""}",2.013576222225036,ms/op,364320.65286391083,1,2,5
+decode-upstream.json,DecodeBenchmark.decode,"{""nullable"": ""false"", ""scenario"": ""INT32_DICTIONARY"", ""smoke"": ""false""}",6.479024670046312,ms/op,390927.4299674499,1,2,5
+decode-upstream.json,DecodeBenchmark.decode,"{""nullable"": ""true"", ""scenario"": ""INT32_PLAIN"", ""smoke"": ""false""}",6.599959720902076,ms/op,442314.0556932726,1,2,5
+decode-upstream.json,DecodeBenchmark.decode,"{""nullable"": ""true"", ""scenario"": ""INT64_PLAIN"", ""smoke"": ""false""}",7.893315881717224,ms/op,426128.86081945326,1,2,5
+decode-upstream.json,DecodeBenchmark.decode,"{""nullable"": ""true"", ""scenario"": ""INT32_DICTIONARY"", ""smoke"": ""false""}",9.915266387181157,ms/op,470209.81335100986,1,2,5
+spatial-pruning-upstream.json,SpatialPruningBenchmark.bboxIntersectsRead,"{""geometrySize"": ""SMALL"", ""layout"": ""CLUSTERED"", ""smoke"": ""false""}",1.8905258061998744,ms/op,3898742.910428268,1,2,5
+spatial-pruning-upstream.json,SpatialPruningBenchmark.bboxIntersectsRead,"{""geometrySize"": ""SMALL"", ""layout"": ""SHUFFLED"", ""smoke"": ""false""}",3.4365651491813507,ms/op,1100804.1880647708,1,2,5
