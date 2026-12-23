@@ -3,6 +3,7 @@
   "datasets": [
     {"id":"opd-planet-2026-12-15","url":"https://download.openplanetdata.com/osm/planet/geoparquet/v1/planet-latest.osm.parquet","bytes":186757488876,"etag":"\"73e25d0a3734ca638003768218ee1342-5566\"","last_modified":"Tue, 15 Dec 2026 05:07:48 GMT","used_by":["R1-global"],"mutable_url":true},
     {"id":"opd-planet-2026-12-19","url":"https://download.openplanetdata.com/osm/planet/geoparquet/v1/planet-latest.osm.parquet","bytes":186885240700,"etag":"\"ae9afe046605af577bdd47397f1ef292-5570\"","used_by":["GSC-v64"],"mutable_url":true},
-    {"id":"regional-producer-inputs","scope":"Monaco, Uruguay and Argentina extracts plus generated candidates","location":"external","redistributed":false}
+    {"id":"regional-producer-inputs","scope":"Monaco, Uruguay and Argentina extracts plus generated candidates","location":"external","redistributed":false},
+    {"id":"opd-uruguay-2026-12-22","url":"https://download.openplanetdata.com/osm/countries/UY/geoparquet/v1/UY-latest.osm.parquet","bytes":136915175,"etag":"\"f9d9fb8cec55ac0e0a2e703845ea7dc7-5\"","last_modified":"Tue, 22 Dec 2026 11:14:09 GMT","sha256":"71f0fe10dec18c1ec0e3a7b93a58a421de459ab8e5ca17227cf2d8df6b64e08f","used_by":["P2-UY-RG"],"mutable_url":true,"redistributed":false}
   ]
 }

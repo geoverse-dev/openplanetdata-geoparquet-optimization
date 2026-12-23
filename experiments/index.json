@@ -5,6 +5,6 @@
     {"id":"R1-global","area":"reader_benchmark","status":"completed_historical","evidence":"research/02-reader-benchmarks/evidence/runs"},
     {"id":"PY-v64","area":"parquetry","status":"accepted_with_caveats","evidence":"research/03-parquetry/evidence"},
     {"id":"GSC-v64","area":"geoserver_cloud","status":"completed_with_unresolved_wmts_first_run","evidence":"research/04-geoserver-cloud/evidence"},
-    {"id":"P2","area":"producer","status":"not_implemented_future_work","evidence":"research/05-producer-phase-ii"}
+    {"id":"P2-UY-RG","area":"producer","status":"completed_screening_no_production_decision","evidence":"research/05-producer-phase-ii/results/uruguay-row-groups-20261222"}
   ]
 }

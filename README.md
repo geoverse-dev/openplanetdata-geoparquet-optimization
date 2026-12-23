@@ -8,7 +8,7 @@ Research and engineering record for efficient remote access to planet-scale Open
 | [External reader benchmark references](research/02-reader-benchmarks/README.md) | Historical reports |
 | [Parquetry](research/03-parquetry/README.md) | V6.4 accepted with caveats |
 | [GeoServer Cloud](research/04-geoserver-cloud/README.md) | WFS/WMS/WMTS validated with caveats |
-| [Phase II](research/05-producer-phase-ii/README.md) | Proposed, not executed |
+| [Phase II](research/05-producer-phase-ii/README.md) | Uruguay row-group screen completed; no production decision |
 
 Original archives are preserved; extracted scripts and derived Markdown/CSV are explicitly distinguished. [Evidence inventory](EVIDENCE.md) lists provenance and missing items. [Decisions](decisions/README.md), [reproducibility](docs/reproducibility.md) and the [publication checklist](docs/evidence-publication-checklist.md) govern future additions. The separate reader benchmark repository remains canonical for its code and runs.
 

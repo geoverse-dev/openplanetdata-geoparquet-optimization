@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "source_manifest": "manifest.json",
+  "delay_ms": 30.0,
+  "mbps": 500.0,
+  "repeats": 3,
+  "windows": {
+    "montevideo-small": [
+      -56.2,
+      -34.93,
+      -56.14,
+      -34.87
+    ],
+    "montevideo-wide": [
+      -56.35,
+      -35.02,
+      -55.98,
+      -34.7
+    ],
+    "salto": [
+      -58.05,
+      -31.45,
+      -57.9,
+      -31.3
+    ],
+    "punta-del-este": [
+      -55.05,
+      -35.0,
+      -54.9,
+      -34.85
+    ],
+    "durazno": [
+      -56.08,
+      -33.48,
+      -55.93,
+      -33.33
+    ],
+    "regional": [
+      -57.0,
+      -34.9,
+      -55.0,
+      -33.5
+    ]
+  },
+  "trials": 288,
+  "mismatches": [],
+  "summary": [
+    {
+      "candidate": "uy-baseline",
+      "operation": "features",
+      "phase": "cold",
+      "samples": 18,
+      "median_seconds": 2.315178709512111,
+      "p95_seconds_descriptive": 2.8143096970161423,
+      "mean_http_requests": 31.833333333333332,
+      "mean_http_bytes": 70615698.66666667
+    },
+    {
+      "candidate": "uy-baseline",
+      "operation": "features",
+      "phase": "warm",
+      "samples": 18,
+      "median_seconds": 1.2356935204879846,
+      "p95_seconds_descriptive": 2.276184963004198,
+      "mean_http_requests": 31.833333333333332,
+      "mean_http_bytes": 70615698.66666667
+    },
+    {
+      "candidate": "uy-baseline",
+      "operation": "ids",
+      "phase": "cold",
+      "samples": 18,
+      "median_seconds": 1.2554276489827316,
+      "p95_seconds_descriptive": 2.262501369987149,
+      "mean_http_requests": 17.5,
+      "mean_http_bytes": 12028365.166666666
+    },
+    {
+      "candidate": "uy-baseline",
+      "operation": "ids",
+      "phase": "warm",
+      "samples": 18,
+      "median_seconds": 0.25386925900238566,
+      "p95_seconds_descriptive": 0.48762376996455714,
+      "mean_http_requests": 17.5,
+      "mean_http_bytes": 12028365.166666666
+    },
+    {
+      "candidate": "uy-rg-128",
+      "operation": "features",
+      "phase": "cold",
+      "samples": 18,
+      "median_seconds": 1.717965115502011,
+      "p95_seconds_descriptive": 3.292491312022321,
+      "mean_http_requests": 26.833333333333332,
+      "mean_http_bytes": 57290591
+    },
+    {
+      "candidate": "uy-rg-128",
+      "operation": "features",
+      "phase": "warm",
+      "samples": 18,
+      "median_seconds": 0.9927240524848457,
+      "p95_seconds_descriptive": 1.9618388559902087,
+      "mean_http_requests": 26.833333333333332,
+      "mean_http_bytes": 57290591
+    },
+    {
+      "candidate": "uy-rg-128",
+      "operation": "ids",
+      "phase": "cold",
+      "samples": 18,
+      "median_seconds": 1.353651389508741,
+      "p95_seconds_descriptive": 2.293036454997491,
+      "mean_http_requests": 24.5,
+      "mean_http_bytes": 9614809.333333334
+    },
+    {
+      "candidate": "uy-rg-128",
+      "operation": "ids",
+      "phase": "warm",
+      "samples": 18,
+      "median_seconds": 0.2257760420034174,
+      "p95_seconds_descriptive": 0.43740374903427437,
+      "mean_http_requests": 24.5,
+      "mean_http_bytes": 9614809.333333334
+    },
+    {
+      "candidate": "uy-rg-32",
+      "operation": "features",
+      "phase": "cold",
+      "samples": 18,
+      "median_seconds": 1.2462487264710944,
+      "p95_seconds_descriptive": 2.316944391990546,
+      "mean_http_requests": 30.27777777777778,
+      "mean_http_bytes": 45613084.777777776
+    },
+    {
+      "candidate": "uy-rg-32",
+      "operation": "features",
+      "phase": "warm",
+      "samples": 18,
+      "median_seconds": 0.7839143839955796,
+      "p95_seconds_descriptive": 1.5981094029848464,
+      "mean_http_requests": 30.333333333333332,
+      "mean_http_bytes": 45477849.44444445
+    },
+    {
+      "candidate": "uy-rg-32",
+      "operation": "ids",
+      "phase": "cold",
+      "samples": 18,
+      "median_seconds": 1.4522869504871778,
+      "p95_seconds_descriptive": 2.2693513020058163,
+      "mean_http_requests": 41.77777777777778,
+      "mean_http_bytes": 8851565
+    },
+    {
+      "candidate": "uy-rg-32",
+      "operation": "ids",
+      "phase": "warm",
+      "samples": 18,
+      "median_seconds": 0.2224452975206077,
+      "p95_seconds_descriptive": 0.4832950929994695,
+      "mean_http_requests": 53.77777777777778,
+      "mean_http_bytes": 6956522
+    },
+    {
+      "candidate": "uy-rg-64",
+      "operation": "features",
+      "phase": "cold",
+      "samples": 18,
+      "median_seconds": 1.2892484680050984,
+      "p95_seconds_descriptive": 2.8407369169872254,
+      "mean_http_requests": 29,
+      "mean_http_bytes": 51196976.88888889
+    },
+    {
+      "candidate": "uy-rg-64",
+      "operation": "features",
+      "phase": "warm",
+      "samples": 18,
+      "median_seconds": 0.9606292420357931,
+      "p95_seconds_descriptive": 1.6411335169686936,
+      "mean_http_requests": 27.333333333333332,
+      "mean_http_bytes": 51330395.833333336
+    },
+    {
+      "candidate": "uy-rg-64",
+      "operation": "ids",
+      "phase": "cold",
+      "samples": 18,
+      "median_seconds": 1.3779969069582876,
+      "p95_seconds_descriptive": 3.384091174986679,
+      "mean_http_requests": 33.388888888888886,
+      "mean_http_bytes": 9353885.888888888
+    },
+    {
+      "candidate": "uy-rg-64",
+      "operation": "ids",
+      "phase": "warm",
+      "samples": 18,
+      "median_seconds": 0.231011290976312,
+      "p95_seconds_descriptive": 0.42004607297712937,
+      "mean_http_requests": 38.333333333333336,
+      "mean_http_bytes": 8361589.166666667
+    }
+  ]
+}

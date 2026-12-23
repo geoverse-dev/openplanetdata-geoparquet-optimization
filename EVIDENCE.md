@@ -76,6 +76,14 @@ service runtime/security state remain external by design. The historical
 `parquetry-benchmark-source.zip` was not duplicated because the Git repository
 is canonical.
 
+## New Phase II evidence
+
+The maintained Uruguay row-group screen executed on 22 December 2026 is under
+`research/05-producer-phase-ii/results/uruguay-row-groups-20261222/`. It retains
+a sanitized manifest, report, summary and raw trials. Generated GeoParquet
+files and the detailed HTTP request trace remain external. This evidence is a
+new controlled experiment and is not presented as recovered historical output.
+
 ## Still missing / external
 
 The original planet footer, Argentina raw result bundle, V6.3 integrated archive
