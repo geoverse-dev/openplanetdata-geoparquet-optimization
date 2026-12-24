@@ -5,12 +5,14 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import io
 import json
 import math
 import random
 import statistics
 import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -31,7 +33,11 @@ FIELDS = ["query", "repetition", "operation", "theme", "minx", "miny",
           "read_materialize_ms", "validation_ms", "total_ms",
           "physical_projection", "predicate", "http_requests",
           "network_bytes_transferred", "cache_hits", "cache_misses",
-          "cache_bypass_calls", "cache_bypass_bytes"]
+          "cache_bypass_calls", "cache_bypass_bytes",
+          "transport_profile", "transport_coalesce_gap_bytes",
+          "transport_coalesce_max_bytes", "transport_parallelism",
+          "single_range_calls", "batch_range_calls", "logical_range_requests",
+          "requested_bytes", "coalesced_requests", "overfetch_bytes"]
 
 
 def percentile(values: list[float], fraction: float) -> float:
@@ -61,9 +67,38 @@ def main() -> None:
     parser.add_argument("--reader-label", default="parquetry-ffe7403e45")
     parser.add_argument("--classpath-dir", type=Path)
     parser.add_argument("--parquetry-version")
+    parser.add_argument("--transport", default="single-sequential")
+    parser.add_argument("--coalesce-gap-bytes", type=int)
+    parser.add_argument("--coalesce-max-bytes", type=int)
+    parser.add_argument("--parallelism", type=int)
+    parser.add_argument("--cache-mode", choices=("off", "on"), default="off")
+    parser.add_argument("--cache-bytes", type=int, default=2 << 30)
+    parser.add_argument("--cache-max-read-bytes", type=int, default=512 << 20)
     args = parser.parse_args()
     work, benchmark = args.work_dir.resolve(), args.benchmark_repo.resolve()
-    manifest = json.loads((work / args.manifest_name).read_text(encoding="utf-8"))
+    sys.path.insert(0, str(benchmark / "python"))
+    from osm_transport import resolve_transport_profile
+
+    transport = resolve_transport_profile(
+        args.transport,
+        gap_bytes=args.coalesce_gap_bytes,
+        max_bytes=args.coalesce_max_bytes,
+        parallelism=args.parallelism,
+    )
+    cache_profile = {
+        "mode": args.cache_mode,
+        "cache_bytes": args.cache_bytes,
+        "cache_max_read_bytes": args.cache_max_read_bytes,
+    }
+    manifest_path = work / args.manifest_name
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+    benchmark_sha = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=benchmark, text=True
+    ).strip()
+    benchmark_dirty = bool(subprocess.check_output(
+        ["git", "status", "--porcelain"], cwd=benchmark, text=True
+    ).strip())
     candidates = sorted(manifest["candidates"])
     if args.classpath_dir:
         build_dir = args.classpath_dir.resolve()
@@ -108,8 +143,11 @@ def main() -> None:
             command = [str(args.java), "-Xmx6g", "--enable-preview",
                        "--enable-native-access=ALL-UNNAMED", "-cp", classpath,
                        "dev.geoverse.bench.OsmParquetryBench", url, str(workload),
-                       operation, str(args.repeats), "0", "off",
-                       str(8 << 30), "0", "0"]
+                       operation, str(args.repeats), "0", args.cache_mode,
+                       str(8 << 30), str(args.cache_bytes),
+                       str(args.cache_max_read_bytes), transport.name,
+                       str(transport.gap_bytes), str(transport.max_bytes),
+                       str(transport.parallelism)]
             print(f"{index}/{len(jobs)}: {candidate} {operation}", flush=True)
             result = subprocess.run(command, cwd=benchmark, text=True,
                                     capture_output=True, check=True)
@@ -127,7 +165,8 @@ def main() -> None:
                 else:
                     expected[key] = value
                 trials.append({"candidate": candidate, "reader": args.reader_label,
-                               "cache_mode": "off", **row})
+                               "cache_mode": args.cache_mode,
+                               "cache_profile": args.cache_mode, **row})
     finally:
         server.shutdown()
         server.server_close()
@@ -138,18 +177,44 @@ def main() -> None:
     summary: list[dict[str, object]] = []
     for (candidate, operation), rows in sorted(groups.items()):
         milliseconds = [float(row["total_ms"]) for row in rows]
+        def mean(field):
+            return statistics.mean(int(row[field]) for row in rows)
         summary.append({"candidate": candidate, "reader": args.reader_label,
-                        "cache_mode": "off", "operation": operation,
+                        "cache_mode": args.cache_mode,
+                        "cache_profile": args.cache_mode,
+                        "operation": operation,
                         "samples": len(rows),
                         "median_ms": statistics.median(milliseconds),
                         "p95_ms_descriptive": percentile(milliseconds, 0.95),
-                        "mean_http_requests": statistics.mean(
-                            int(row["http_requests"]) for row in rows),
-                        "mean_network_bytes": statistics.mean(
-                            int(row["network_bytes_transferred"]) for row in rows)})
+                        "mean_http_requests": mean("http_requests"),
+                        "mean_network_bytes": mean("network_bytes_transferred"),
+                        "mean_requested_bytes": mean("requested_bytes"),
+                        "mean_overfetch_bytes": mean("overfetch_bytes"),
+                        "mean_coalesced_requests": mean("coalesced_requests"),
+                        "mean_logical_range_requests": mean("logical_range_requests"),
+                        "mean_single_range_calls": mean("single_range_calls"),
+                        "mean_batch_range_calls": mean("batch_range_calls"),
+                        "mean_cache_hits": mean("cache_hits"),
+                        "mean_cache_misses": mean("cache_misses"),
+                        "mean_cache_bypass_bytes": mean("cache_bypass_bytes"),
+                        "transport_profile": transport.name,
+                        "transport_coalesce_gap_bytes": transport.gap_bytes,
+                        "transport_coalesce_max_bytes": transport.max_bytes,
+                        "transport_parallelism": transport.parallelism})
     write_csv(out / "summary.csv", summary)
     report = {"schema_version": 1, "reader": args.reader_label,
-              "parquetry_version": actual_ref, "cache_mode": "off",
+              "benchmark_repo_sha": benchmark_sha,
+              "benchmark_repo_dirty": benchmark_dirty,
+              "source_manifest": args.manifest_name,
+              "source_manifest_sha256": manifest_sha256,
+              "parquetry_version": actual_ref,
+              "cache_mode": args.cache_mode,
+              "cache_profile": cache_profile,
+              "transport_profile": transport.name,
+              "transport": {"coalesce": transport.coalesce,
+                            "gap_bytes": transport.gap_bytes,
+                            "max_bytes": transport.max_bytes,
+                            "parallelism": transport.parallelism},
               "delay_ms": args.delay_ms, "mbps": args.mbps,
               "repeats": args.repeats, "windows": WINDOWS,
               "trials": len(trials), "mismatches": mismatches, "summary": summary}
