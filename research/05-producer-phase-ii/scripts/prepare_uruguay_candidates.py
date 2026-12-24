@@ -188,6 +188,8 @@ def main() -> None:
     parser.add_argument("--url", default=DEFAULT_URL)
     parser.add_argument("--config", type=Path,
                         default=phase_dir / "config" / "uruguay-row-groups.csv")
+    parser.add_argument("--manifest-name", default="manifest.json")
+    parser.add_argument("--candidate-dir", default="candidates")
     parser.add_argument("--memory", default="8GB")
     parser.add_argument("--threads", type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument("--force", action="store_true")
@@ -209,7 +211,7 @@ def main() -> None:
         "candidates": {}}
     for row in read_config(args.config):
         name = row["candidate"]
-        target = work / "candidates" / f"{name}.osm.parquet"
+        target = work / args.candidate_dir / f"{name}.osm.parquet"
         elapsed = None
         if args.force or not target.is_file():
             elapsed = build(binary, source, target, row, work, args.memory, args.threads)
@@ -224,10 +226,10 @@ def main() -> None:
         (work / "manifest.partial.json").write_text(
             json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"candidate": name, **result["physical"]}))
-    (work / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n",
-                                         encoding="utf-8")
+    manifest_path = work / args.manifest_name
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (work / "manifest.partial.json").unlink(missing_ok=True)
-    print(f"Manifest: {work / 'manifest.json'}")
+    print(f"Manifest: {manifest_path}")
 
 
 if __name__ == "__main__":

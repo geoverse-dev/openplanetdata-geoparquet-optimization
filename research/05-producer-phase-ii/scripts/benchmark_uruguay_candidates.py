@@ -62,15 +62,17 @@ def percentile(values: list[float], fraction: float) -> float:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--work-dir", type=Path, required=True)
+    parser.add_argument("--manifest-name", default="manifest.json")
+    parser.add_argument("--candidate-dir", default="candidates")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--delay-ms", type=float, default=30.0)
     parser.add_argument("--mbps", type=float, default=500.0)
     args = parser.parse_args()
     work = args.work_dir.resolve()
-    manifest = json.loads((work / "manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads((work / args.manifest_name).read_text(encoding="utf-8"))
     candidates = sorted(manifest["candidates"])
-    files = work / "candidates"
+    files = work / args.candidate_dir
     binary = work / "tools" / "duckdb-v2.0.0" / "duckdb"
     out = (args.out or work / "benchmarks" /
            time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())).resolve()
@@ -161,7 +163,7 @@ def main() -> None:
                         "mean_http_bytes": statistics.mean(
                             int(row["http_bytes"]) for row in rows)})
     append_csv(out / "summary.csv", summary)
-    report = {"schema_version": 1, "source_manifest": "manifest.json",
+    report = {"schema_version": 1, "source_manifest": args.manifest_name,
               "delay_ms": args.delay_ms, "mbps": args.mbps,
               "repeats": args.repeats, "windows": WINDOWS,
               "trials": len(trials), "mismatches": mismatches, "summary": summary}

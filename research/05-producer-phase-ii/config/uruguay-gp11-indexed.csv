@@ -1,0 +1,4 @@
+candidate,source_candidate,row_group_rows,data_page_size_bytes,max_rows_per_page
+uy-gp11-rg-64-page-8m,uy-stage-rg-64,30720,8388608,2048
+uy-gp11-rg-32-page-8m,uy-stage-rg-32,16384,8388608,2048
+uy-gp11-rg-32-page-4m,uy-stage-rg-32,16384,4194304,2048

@@ -1,0 +1,8 @@
+candidate,source_candidate,row_group_rows,data_page_size_bytes,max_rows_per_page
+uy-pipeline-gp11-rg64-rp30720,uy-pipeline-sorted,30720,8388608,30720
+uy-pipeline-gp11-rg64-rp4096,uy-pipeline-sorted,30720,8388608,4096
+uy-pipeline-gp11-rg64-rp2048,uy-pipeline-sorted,30720,8388608,2048
+uy-pipeline-gp11-rg32-rp16384,uy-pipeline-sorted,16384,8388608,16384
+uy-pipeline-gp11-rg32-rp4096,uy-pipeline-sorted,16384,8388608,4096
+uy-pipeline-gp11-rg32-rp2048,uy-pipeline-sorted,16384,8388608,2048
+uy-pipeline-gp11-rg32-rp1024,uy-pipeline-sorted,16384,8388608,1024
