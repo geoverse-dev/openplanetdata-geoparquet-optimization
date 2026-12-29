@@ -1,0 +1,6 @@
+candidate,source_candidate,writer,row_group_rows,row_group_bytes,data_page_size_bytes,max_rows_per_page,geoparquet_version,bbox_covering,write_page_index
+uy-b1-gp10-rg128,uy-pipeline-sorted,duckdb,61440,128MB,,,1.0.0,false,false
+uy-b1-gp10-rg64,uy-pipeline-sorted,duckdb,30720,64MB,,,1.0.0,false,false
+uy-b1-gp11-rg64-rp4096-noindex,uy-pipeline-sorted,pyarrow,30720,,8388608,4096,1.1.0,true,false
+uy-b1-gp11-rg64-rp16384-noindex,uy-pipeline-sorted,pyarrow,30720,,8388608,16384,1.1.0,true,false
+uy-b1-gp11-rg64-rp30720-noindex,uy-pipeline-sorted,pyarrow,30720,,8388608,30720,1.1.0,true,false

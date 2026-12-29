@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Compare candidate latency and HTTP traffic with controlled Range reads."""
+"""Compare candidate latency and HTTP traffic with controlled Range reads.
+
+DuckDB uses one CLI session per (candidate, operation) and walks the same
+window/repetition order as the Parquetry adapter benchmark, so cache-on and
+cache-off policies are exercised over comparable sessions.
+"""
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import random
@@ -15,6 +21,7 @@ import time
 from pathlib import Path
 
 from range_server import RangeServer
+from window_config import load_windows
 
 WINDOWS = {
     "montevideo-small": (-56.20, -34.93, -56.14, -34.87),
@@ -59,6 +66,34 @@ def percentile(values: list[float], fraction: float) -> float:
     return ordered[math.ceil(fraction * len(ordered)) - 1]
 
 
+def cache_settings(mode: str) -> dict[str, str]:
+    enabled = "true" if mode == "on" else "false"
+    # Candidate files are immutable local snapshots pinned by manifest SHA-256.
+    # Disabling external-cache validation lets the controlled local server
+    # exercise cache-on without requiring validator headers; keep validation
+    # enabled for cache-off so no cache path is active.
+    validation = "NO_VALIDATION" if mode == "on" else "VALIDATE_ALL"
+    return {
+        "enable_external_file_cache": enabled,
+        "enable_http_metadata_cache": enabled,
+        "parquet_metadata_cache": enabled,
+        "validate_external_file_cache": validation,
+        "httpfs_connection_caching": "true",
+    }
+
+
+def setup_sql(cache_mode: str) -> str:
+    settings = cache_settings(cache_mode)
+    return (
+        "LOAD spatial; LOAD httpfs; SET threads=4; SET memory_limit='4GB'; "
+        f"SET enable_external_file_cache={settings['enable_external_file_cache']}; "
+        f"SET enable_http_metadata_cache={settings['enable_http_metadata_cache']}; "
+        f"SET parquet_metadata_cache={settings['parquet_metadata_cache']}; "
+        f"SET validate_external_file_cache='{settings['validate_external_file_cache']}'; "
+        f"SET httpfs_connection_caching={settings['httpfs_connection_caching']};"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--work-dir", type=Path, required=True)
@@ -66,14 +101,26 @@ def main() -> None:
     parser.add_argument("--candidate-dir", default="candidates")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--warmups", type=int, default=0)
+    parser.add_argument("--cache-mode", choices=("off", "on"), default="off")
     parser.add_argument("--delay-ms", type=float, default=30.0)
     parser.add_argument("--mbps", type=float, default=500.0)
+    parser.add_argument("--windows", type=Path)
     args = parser.parse_args()
+    if args.repeats < 1 or args.warmups < 0:
+        parser.error("repeats must be >= 1 and warmups must be >= 0")
+    windows = load_windows(args.windows) if args.windows else WINDOWS
     work = args.work_dir.resolve()
-    manifest = json.loads((work / args.manifest_name).read_text(encoding="utf-8"))
+    manifest_path = work / args.manifest_name
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
     candidates = sorted(manifest["candidates"])
     files = work / args.candidate_dir
     binary = work / "tools" / "duckdb-v2.0.0" / "duckdb"
+    duckdb_version = subprocess.check_output(
+        [str(binary), "-csv", "-noheader", "-c", "SELECT version()"],
+        text=True, stderr=subprocess.DEVNULL,
+    ).strip()
     out = (args.out or work / "benchmarks" /
            time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())).resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -83,67 +130,76 @@ def main() -> None:
     server.bytes_per_second = args.mbps * 1_000_000 / 8.0
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    jobs = [(candidate, label, operation, repeat)
-            for candidate in candidates for label in WINDOWS
-            for operation in OPERATIONS for repeat in range(args.repeats)]
+    jobs = [(candidate, operation) for candidate in candidates
+            for operation in OPERATIONS]
     random.Random(20261222).shuffle(jobs)
     trials: list[dict[str, object]] = []
     expected: dict[tuple[str, str], str] = {}
     mismatches: list[dict[str, object]] = []
-    setup = "LOAD spatial; LOAD httpfs; SET threads=4; SET memory_limit='4GB';"
+    settings = cache_settings(args.cache_mode)
+    phase_name = f"cache-{args.cache_mode}"
+    setup = setup_sql(args.cache_mode)
     try:
-        for index, (candidate, label, operation, repeat) in enumerate(jobs):
+        for index, (candidate, operation) in enumerate(jobs, 1):
             url = f"http://127.0.0.1:{server.server_port}/{candidate}.osm.parquet"
-            sql = query(url, WINDOWS[label], operation)
+            server.next_send = 0.0
             process = subprocess.Popen([str(binary), "-csv", "-noheader", "-batch"],
                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                        text=True, bufsize=1)
             try:
                 process.stdin.write(setup + "\n")
                 process.stdin.flush()
-                for phase in ("cold", "warm"):
-                    marker = server.mark()
-                    sentinel = f"END_{index}_{phase}"
-                    server.next_send = 0.0
-                    started = time.perf_counter()
-                    process.stdin.write(f"{sql}; SELECT '{sentinel}';\n")
-                    process.stdin.flush()
-                    output: list[str] = []
-                    while True:
-                        line = process.stdout.readline()
-                        if not line:
-                            raise RuntimeError("DuckDB exited before the result marker")
-                        if line.strip() == sentinel:
-                            break
-                        output.append(line.strip())
-                    elapsed = time.perf_counter() - started
-                    events = server.since(marker)
-                    value = "\n".join(output)
-                    key = (label, operation)
-                    if key in expected and expected[key] != value:
-                        mismatches.append({"candidate": candidate, "window": label,
-                                           "operation": operation, "phase": phase,
-                                           "expected": expected[key], "actual": value})
-                    else:
-                        expected[key] = value
-                    row = {"candidate": candidate, "window": label,
-                           "operation": operation, "repeat": repeat, "phase": phase,
-                           "wall_seconds": elapsed,
-                           "http_requests": len(events),
-                           "http_bytes": sum(int(event["bytes"]) for event in events),
-                           "result": value}
-                    trials.append(row)
-                    append_csv(out / "trials.csv", [row])
-                    append_csv(out / "http_requests.csv", [
-                        {"candidate": candidate, "window": label,
-                         "operation": operation, "repeat": repeat, "phase": phase,
-                         **event} for event in events])
+                for repetition in range(-args.warmups, args.repeats):
+                    for label, window in windows.items():
+                        sql = query(url, window, operation)
+                        marker = server.mark()
+                        sentinel = f"END_{index}_{repetition}_{label}"
+                        server.next_send = 0.0
+                        started = time.perf_counter()
+                        process.stdin.write(f"{sql}; SELECT '{sentinel}';\n")
+                        process.stdin.flush()
+                        output: list[str] = []
+                        while True:
+                            line = process.stdout.readline()
+                            if not line:
+                                raise RuntimeError("DuckDB exited before the result marker")
+                            if line.strip() == sentinel:
+                                break
+                            output.append(line.strip())
+                        elapsed = time.perf_counter() - started
+                        events = server.since(marker)
+                        value = "\n".join(output)
+                        if repetition < 0:
+                            continue
+                        key = (label, operation)
+                        if key in expected and expected[key] != value:
+                            mismatches.append({
+                                "candidate": candidate, "window": label,
+                                "operation": operation, "repetition": repetition,
+                                "expected": expected[key], "actual": value,
+                            })
+                        else:
+                            expected[key] = value
+                        row = {
+                            "candidate": candidate, "window": label,
+                            "operation": operation, "repeat": repetition,
+                            "phase": phase_name,
+                            "wall_seconds": elapsed,
+                            "http_requests": len(events),
+                            "http_bytes": sum(int(event["bytes"]) for event in events),
+                            "result": value,
+                        }
+                        trials.append(row)
+                        append_csv(out / "trials.csv", [row])
+                        append_csv(out / "http_requests.csv", [
+                            {"candidate": candidate, "window": label,
+                             "operation": operation, "repeat": repetition,
+                             "phase": phase_name, **event} for event in events])
             finally:
                 process.stdin.close()
                 process.wait(timeout=30)
                 process.stdout.close()
-            if index % 12 == 0:
-                print(f"{index + 1}/{len(jobs)}: {candidate} {label} {operation}", flush=True)
+            print(f"{index}/{len(jobs)}: {candidate} {operation}", flush=True)
     finally:
         server.shutdown()
         server.server_close()
@@ -154,19 +210,36 @@ def main() -> None:
     summary: list[dict[str, object]] = []
     for (candidate, operation, phase), rows in sorted(groups.items()):
         seconds = [float(row["wall_seconds"]) for row in rows]
-        summary.append({"candidate": candidate, "operation": operation,
-                        "phase": phase, "samples": len(rows),
-                        "median_seconds": statistics.median(seconds),
-                        "p95_seconds_descriptive": percentile(seconds, 0.95),
-                        "mean_http_requests": statistics.mean(
-                            int(row["http_requests"]) for row in rows),
-                        "mean_http_bytes": statistics.mean(
-                            int(row["http_bytes"]) for row in rows)})
+        summary.append({
+            "candidate": candidate, "operation": operation,
+            "phase": phase, "samples": len(rows),
+            "median_seconds": statistics.median(seconds),
+            "p95_seconds_descriptive": percentile(seconds, 0.95),
+            "mean_http_requests": statistics.mean(
+                int(row["http_requests"]) for row in rows),
+            "mean_http_bytes": statistics.mean(
+                int(row["http_bytes"]) for row in rows),
+            "cache_mode": args.cache_mode,
+            "cache_profile": args.cache_mode,
+            "transport_profile": "duckdb-httpfs",
+        })
     append_csv(out / "summary.csv", summary)
-    report = {"schema_version": 1, "source_manifest": args.manifest_name,
-              "delay_ms": args.delay_ms, "mbps": args.mbps,
-              "repeats": args.repeats, "windows": WINDOWS,
-              "trials": len(trials), "mismatches": mismatches, "summary": summary}
+    report = {
+        "schema_version": 1, "source_manifest": args.manifest_name,
+        "source_manifest_sha256": manifest_sha256,
+        "duckdb_version": duckdb_version,
+        "session_protocol": "paired-session", "warmups": args.warmups,
+        "delay_ms": args.delay_ms, "mbps": args.mbps,
+        "repeats": args.repeats, "windows": windows,
+        "windows_source": str(args.windows) if args.windows else "builtin-uruguay",
+        "cache_mode": args.cache_mode,
+        "cache_profile": {
+            "mode": args.cache_mode, "engine": "duckdb-httpfs",
+            "settings": settings,
+        },
+        "transport_profile": "duckdb-httpfs",
+        "trials": len(trials), "mismatches": mismatches, "summary": summary,
+    }
     (out / "report.json").write_text(json.dumps(report, indent=2) + "\n",
                                       encoding="utf-8")
     print(f"Results: {out}")

@@ -1,0 +1,8 @@
+name,minx,miny,maxx,maxy,region,density,scale,theme
+buenos-aires-small,-58.45,-34.65,-58.35,-34.55,Buenos Aires,dense,0.10,
+buenos-aires-wide,-58.70,-34.90,-58.10,-34.30,Buenos Aires,dense,0.60,
+cordoba-small,-64.30,-31.55,-64.05,-31.30,Cordoba,urban,0.25,
+rosario-small,-60.75,-33.05,-60.55,-32.85,Rosario,urban,0.20,
+mendoza-small,-68.95,-33.00,-68.70,-32.75,Mendoza,urban,0.25,
+patagonia-rural,-71.50,-46.50,-65.50,-39.00,Patagonia,sparse,6.00,
+national-broad,-73.60,-55.10,-53.60,-21.80,Argentina,mixed,32.00,

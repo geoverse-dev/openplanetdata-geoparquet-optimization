@@ -18,6 +18,7 @@ import time
 from pathlib import Path
 
 from range_server import RangeServer
+from window_config import load_windows
 
 PARQUETRY_REF = "ffe7403e45c8df2f64ba283e9f1e7f37526d7c72"
 WINDOWS = {
@@ -60,6 +61,7 @@ def main() -> None:
     parser.add_argument("--candidate-dir", default="page-candidates")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--warmups", type=int, default=0)
     parser.add_argument("--delay-ms", type=float, default=30.0)
     parser.add_argument("--mbps", type=float, default=500.0)
     parser.add_argument("--java", type=Path,
@@ -74,7 +76,11 @@ def main() -> None:
     parser.add_argument("--cache-mode", choices=("off", "on"), default="off")
     parser.add_argument("--cache-bytes", type=int, default=2 << 30)
     parser.add_argument("--cache-max-read-bytes", type=int, default=512 << 20)
+    parser.add_argument("--windows", type=Path)
     args = parser.parse_args()
+    if args.repeats < 1 or args.warmups < 0:
+        parser.error("repeats must be >= 1 and warmups must be >= 0")
+    windows = load_windows(args.windows) if args.windows else WINDOWS
     work, benchmark = args.work_dir.resolve(), args.benchmark_repo.resolve()
     sys.path.insert(0, str(benchmark / "python"))
     from osm_transport import resolve_transport_profile
@@ -123,8 +129,8 @@ def main() -> None:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["name", "minx", "miny", "maxx", "maxy",
                          "region", "density", "scale", "theme"])
-        for name, bounds in WINDOWS.items():
-            writer.writerow([name, *bounds, "Uruguay", "mixed", "phase2", ""])
+        for name, bounds in windows.items():
+            writer.writerow([name, *bounds, "workload", "mixed", "phase2", ""])
     server = RangeServer(work / args.candidate_dir)
     server.delay_seconds = args.delay_ms / 1000.0
     server.bytes_per_second = args.mbps * 1_000_000 / 8.0
@@ -143,7 +149,7 @@ def main() -> None:
             command = [str(args.java), "-Xmx6g", "--enable-preview",
                        "--enable-native-access=ALL-UNNAMED", "-cp", classpath,
                        "dev.geoverse.bench.OsmParquetryBench", url, str(workload),
-                       operation, str(args.repeats), "0", args.cache_mode,
+                       operation, str(args.repeats), str(args.warmups), args.cache_mode,
                        str(8 << 30), str(args.cache_bytes),
                        str(args.cache_max_read_bytes), transport.name,
                        str(transport.gap_bytes), str(transport.max_bytes),
@@ -152,7 +158,7 @@ def main() -> None:
             result = subprocess.run(command, cwd=benchmark, text=True,
                                     capture_output=True, check=True)
             parsed = list(csv.DictReader(io.StringIO(result.stdout), fieldnames=FIELDS))
-            if len(parsed) != len(WINDOWS) * args.repeats:
+            if len(parsed) != len(windows) * args.repeats:
                 raise RuntimeError(f"unexpected Parquetry row count for {candidate}: {len(parsed)}")
             for row in parsed:
                 key = (row["query"], operation, row["repetition"])
@@ -196,6 +202,7 @@ def main() -> None:
                         "mean_batch_range_calls": mean("batch_range_calls"),
                         "mean_cache_hits": mean("cache_hits"),
                         "mean_cache_misses": mean("cache_misses"),
+                        "mean_cache_bypass_calls": mean("cache_bypass_calls"),
                         "mean_cache_bypass_bytes": mean("cache_bypass_bytes"),
                         "transport_profile": transport.name,
                         "transport_coalesce_gap_bytes": transport.gap_bytes,
@@ -215,8 +222,10 @@ def main() -> None:
                             "gap_bytes": transport.gap_bytes,
                             "max_bytes": transport.max_bytes,
                             "parallelism": transport.parallelism},
+              "session_protocol": "per-operation", "warmups": args.warmups,
               "delay_ms": args.delay_ms, "mbps": args.mbps,
-              "repeats": args.repeats, "windows": WINDOWS,
+              "repeats": args.repeats, "windows": windows,
+              "windows_source": str(args.windows) if args.windows else "builtin-uruguay",
               "trials": len(trials), "mismatches": mismatches, "summary": summary}
     (out / "report.json").write_text(json.dumps(report, indent=2) + "\n",
                                       encoding="utf-8")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the pinned OpenPlanetData OSM producer logic on the Uruguay PBF."""
+"""Run the pinned OpenPlanetData OSM producer logic on a country PBF."""
 
 from __future__ import annotations
 
@@ -15,8 +15,15 @@ import time
 import urllib.request
 from pathlib import Path
 
-PBF_URL = "https://download.openplanetdata.com/osm/countries/UY/pbf/v1/UY-latest.osm.pbf"
+PBF_URL_TEMPLATE = (
+    "https://download.openplanetdata.com/osm/countries/{country}/pbf/v1/"
+    "{country}-latest.osm.pbf"
+)
 DUCKDB_VERSION = "v2.0.0"
+
+
+def pbf_url(country: str) -> str:
+    return PBF_URL_TEMPLATE.format(country=country.upper())
 
 
 def run(command: list[str], **kwargs) -> subprocess.CompletedProcess[str]:
@@ -104,7 +111,8 @@ def producer_definition(repo: Path) -> dict[str, object]:
             "row_group_bytes": module.ROW_GROUP_SIZE_BYTES}
 
 
-def build_contributions(work: Path, pbf: Path, version: str, heap: str) -> Path:
+def build_contributions(work: Path, pbf: Path, version: str, heap: str,
+                        country: str) -> Path:
     output = work / "ohsome-output"
     contributions = output / "contributions"
     marker = output / ".phase2-complete"
@@ -122,9 +130,10 @@ cd "$SRC"
 ./mvnw -q clean package -DskipTests
 java -Xms512m -Xmx"$HEAP" -XX:+UseCompactObjectHeaders \
   -jar ohsome-planet-cli/target/ohsome-planet.jar \
-  contributions --pbf /work/source/UY-latest.osm.pbf --data /work/ohsome-output
+  contributions --pbf /work/source/{COUNTRY}-latest.osm.pbf --data /work/ohsome-output
 touch /work/ohsome-output/.phase2-complete
 """
+    shell = shell.replace("{COUNTRY}", country.upper())
     run(["docker", "run", "--rm", "-v", f"{work}:/work",
          "-e", f"VERSION={version}", "-e", f"HEAP={heap}",
          "eclipse-temurin:25-jdk", "bash", "-c", shell])
@@ -134,8 +143,9 @@ touch /work/ohsome-output/.phase2-complete
 
 
 def build_sorted_staging(binary: Path, work: Path, contributions: Path,
-                         producer: dict[str, object]) -> tuple[Path, float]:
-    target = work / "gp11-pipeline" / "uy-pipeline-sorted.osm.parquet"
+                         producer: dict[str, object], staging_dir: Path,
+                         staging_file: str) -> tuple[Path, float]:
+    target = work / staging_dir / staging_file
     if target.is_file():
         return target, 0.0
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -168,19 +178,27 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--producer-repo", type=Path, required=True)
-    parser.add_argument("--url", default=PBF_URL)
+    parser.add_argument("--url")
+    parser.add_argument("--country", default="UY")
     parser.add_argument("--java-heap", default="8g")
+    parser.add_argument("--staging-dir", default="gp11-pipeline")
+    parser.add_argument("--staging-file", default="uy-pipeline-sorted.osm.parquet")
+    parser.add_argument("--manifest-name", default="gp11-pipeline-manifest.json")
     args = parser.parse_args()
     work, repo = args.work_dir.resolve(), args.producer_repo.resolve()
-    identity = probe(args.url)
-    pbf = work / "source" / "UY-latest.osm.pbf"
-    download(args.url, pbf, int(identity["bytes"]))
+    country = args.country.upper()
+    url = args.url or pbf_url(country)
+    identity = probe(url)
+    pbf = work / "source" / f"{country}-latest.osm.pbf"
+    download(url, pbf, int(identity["bytes"]))
     identity["sha256"] = sha256(pbf)
     producer = producer_definition(repo)
     contributions = build_contributions(
-        work, pbf, str(producer["ohsome_planet"]), args.java_heap)
+        work, pbf, str(producer["ohsome_planet"]), args.java_heap, country)
     binary = ensure_duckdb(work)
-    staging, elapsed = build_sorted_staging(binary, work, contributions, producer)
+    staging, elapsed = build_sorted_staging(
+        binary, work, contributions, producer,
+        Path(args.staging_dir), args.staging_file)
     manifest = {"schema_version": 1, "input": identity,
                 "producer": {key: value for key, value in producer.items()
                              if key != "select"},
@@ -188,7 +206,7 @@ def main() -> None:
                 "staging": {"file": staging.name, "bytes": staging.stat().st_size,
                             "sha256": sha256(staging),
                             "generation_seconds": elapsed}}
-    path = work / "gp11-pipeline-manifest.json"
+    path = work / args.manifest_name
     path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Manifest: {path}")
 

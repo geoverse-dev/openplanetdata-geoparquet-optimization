@@ -144,7 +144,8 @@ make uruguay-gp11-paired-reader-matrix PARQUETRY_RELEASE_VERSION=1.0-RC7
 
 The three measured runners execute sequentially to prevent CPU and network
 contention from distorting latency. They are reported together as three cases
-in one `summary.csv`; Parquetry cache remains disabled for both variants. The
+in one `summary.csv`; Parquetry cache defaults to off unless `--cache-mode on`
+is passed explicitly. The
 release adapter has isolated classes, classpath and Maven repository and does
 not replace the pinned source build.
 
@@ -206,5 +207,236 @@ The timestamped output contains `trials.csv`, `http_requests.csv`,
 `summary.csv`, and `report.json`. It records absolute latency, HTTP request
 count and bytes. Result hashes must agree across candidates. These controlled
 localhost measurements compare physical layouts; they are not represented as
-public Internet or planet-scale timings.
+public Internet or planet-scale timings. DuckDB traffic is metered by the local
+server; DuckDB's native HTTPFS does not expose the adapter-level logical range
+or cache counters recorded for Parquetry.
 
+### Explicit transport and cache profiles
+
+The Parquetry reader adapter records its transport policy instead of silently
+using one implementation for every comparison. Profiles are generic policies,
+not tuned for a particular candidate:
+
+| Profile | Behaviour |
+|---|---|
+| `single-sequential` | Legacy control: one HTTP Range request per logical range, no coalescing, no parallelism |
+| `coalesced` | Merge logical ranges whose gap is at most 64 KiB while the merged span stays at most 4 MiB; execute merged requests sequentially |
+| `coalesced-parallel` | Same coalescing, with a bounded worker pool (default 8; explicit `coalesced-parallel-N` selects N) |
+
+`--coalesce-gap-bytes`, `--coalesce-max-bytes` and `--parallelism` override the
+profile defaults in reports and rows. `--cache-mode off|on` selects whether the
+Tileverse `CachingRangeReader` is active; `--cache-bytes` and
+`--cache-max-read-bytes` bound that cache. The default remains cache off.
+
+DuckDB receives explicit cache settings for the same flag. `off` disables
+`enable_external_file_cache`, `enable_http_metadata_cache` and
+`parquet_metadata_cache`; `on` enables all three and sets
+`validate_external_file_cache='NO_VALIDATION'` because candidate files are
+immutable local snapshots pinned by manifest SHA-256 and the controlled Range
+server does not emit validator headers. Without that validation setting DuckDB
+re-validates and effectively re-fetches cached remote blocks from this server.
+`httpfs_connection_caching` is explicitly `true` for both modes. The resolved
+settings are recorded in `report.json` (`cache_profiles.duckdb`); DuckDB does
+not expose cache hit/miss counters, so wire traffic remains the shared
+observable.
+
+Both readers use one process/session per `(candidate, operation)` and walk the
+same six windows and repetitions in the same order, so cache-on reuse is
+exercised over comparable request sequences. Parquetry records cache
+hits/misses/bypass calls and bytes; DuckDB relies on measured HTTP requests and
+wire bytes. Cache-off isolates layout and transport; cache-on is separately
+reported for repeated/interactive queries and is not mixed with the cache-off
+layout comparison.
+
+Each Parquetry row records actual HTTP requests and wire bytes together with
+useful requested bytes, overfetch bytes from coalescing gaps, single and batch
+range API calls, logical range requests, coalesced requests, cache
+hits/misses/bypass calls and bypass bytes. The report JSON records the resolved
+transport and cache profiles. The `single-sequential` profile reproduces the
+legacy transport; the 23 December 2026 results are retained as evidence for
+that legacy transport only and are not used to claim that Parquetry is
+intrinsically slow without the improved profiles.
+
+```bash
+# Example: isolate coalescing, then add bounded parallelism, in fresh output directories
+python3 scripts/benchmark_reader_matrix.py --work-dir /tmp/opd-geoparquet-phase2-uy \
+  --benchmark-repo ../../../geoparquet-reader-engine-benchmark \
+  --manifest-name gp11-full-comparison-manifest.json \
+  --candidate-dir gp11-full-comparison-candidates --repeats 3 \
+  --transport coalesced --cache-mode off --out /external/new-coalesced-run
+
+python3 scripts/benchmark_reader_matrix.py --work-dir /tmp/opd-geoparquet-phase2-uy \
+  --benchmark-repo ../../../geoparquet-reader-engine-benchmark \
+  --manifest-name gp11-full-comparison-manifest.json \
+  --candidate-dir gp11-full-comparison-candidates --repeats 3 \
+  --transport coalesced-parallel-8 --cache-mode off --out /external/new-parallel-run
+```
+
+The Make targets expose the same options through `TRANSPORT_PROFILE`,
+`COALESCE_GAP_BYTES`, `COALESCE_MAX_BYTES`, `TRANSPORT_PARALLELISM`,
+`CACHE_MODE`, `CACHE_BYTES`, `CACHE_MAX_READ_BYTES` and `MATRIX_OUT`. New runs
+must use separate labels and output directories; historical result directories
+are never overwritten or relabelled.
+
+### Transport-profile matrix result — 2026-12-24
+
+The four-profile matrix executed on 24 December 2026 is retained under
+`results/transport-matrix-20261224/` (`manifest.json`, `report.json`,
+`summary.csv`, normalized `trials.csv` and README). It reran the complete
+`gp11-full-comparison-manifest.json` matrix for `single-sequential`,
+`coalesced`, `coalesced-parallel-8` (cache off) and `coalesced-parallel-8`
+(cache on) with benchmark revision `de2ae82` and Parquetry builds
+`ffe7403e45c8df2f64ba283e9f1e7f37526d7c72` and `1.0-RC7`. All runs passed with
+zero result mismatches and consistent hashes across profiles. That run predates
+explicit DuckDB cache settings in this harness and is retained as evidence for
+its own protocol; the combined scope matrix below supersedes it for cache-on/off
+DuckDB comparisons.
+
+Headline `1.0-RC7` cache-off medians (see the result README for full tables):
+
+| Profile | baseline features | rg64-noindex features | rg64-indexed features | baseline ids | rg64-noindex ids | rg64-indexed ids |
+|---|---:|---:|---:|---:|---:|---:|
+| single-sequential | 1421 ms | 1526 ms | 3697 ms | 565 ms | 1135 ms | 4365 ms |
+| coalesced | 1030 ms | 740 ms | 1254 ms | 343 ms | 362 ms | 1128 ms |
+| coalesced-parallel-8 | 970 ms | 700 ms | 987 ms | 286 ms | 282 ms | 814 ms |
+
+Coalescing reduces indexed-candidate HTTP requests from 201.0 to 35.2 for
+features and from 232.7 to 50.2 for IDs, with at most 1.07 MB mean overfetch.
+Bounded parallelism lowers latency without changing wire traffic. The large
+legacy PageIndex slowdown is therefore mostly transport-induced rather than
+intrinsic to Parquetry; under improved transport the indexed candidate still
+lags its noindex control (+41.1% features, +188.7% IDs in median), so PageIndex
+is not adopted. The separate cache-on repeated-query case lowers wire traffic to
+roughly 6–7 MB for feature reads and changes ranking (baseline wins ID medians);
+it is not mixed with the cache-off layout comparison. DuckDB layout comparisons
+remain qualitatively similar, but absolute cold-baseline latency varied across
+profile runs (1651–2326 ms), so small cross-run differences are not treated as
+layout effects. No production pipeline change follows from this matrix.
+
+### Combined scope matrix — cache-off and cache-on
+
+`scripts/prepare_transport_cache_scope.py` assembles the unique files from the
+paired, complete, large-row-group and page-size manifests into
+`gp11-transport-cache-scope-manifest.json` (12 unique candidates; identical
+files are deduplicated by SHA-256 and retained as aliases). It adds isolated
+comparisons for PageIndex at `rg32/rp4096`, `rg64/rp4096` and
+`rg122880/rp4096`, row-group-size effects, and page-size effects among the
+available indexed page-size variants. Page-size variants have no non-indexed
+counterparts in the source manifests, so PageIndex isolation comes from the
+paired controls.
+
+```bash
+make uruguay-gp11-transport-cache-prepare WORK_DIR=/tmp/opd-geoparquet-phase2-uy
+make uruguay-gp11-transport-cache-matrix WORK_DIR=/tmp/opd-geoparquet-phase2-uy REPEATS=3
+```
+
+`run_transport_cache_matrix.py` executes both cache modes (`off,on`) for every
+transport profile (`single-sequential,coalesced,coalesced-parallel-8`) in
+separate sequentially run directories, with DuckDB, pinned modified Parquetry
+`ffe7403e45` and official `1.0-RC7`. The matrix report records resolved cache
+and transport profiles per run; each run retains its own `summary.csv`,
+`comparison.csv`, `report.json` and sub-reader outputs. New runs must use a
+fresh timestamped directory and are kept separate from the 23-24 December
+single-protocol results.
+
+## Phase II B0–B6 protocol status
+
+This section records the approved research sequence. Only evidence from the
+independent runs below may authorize a producer change; `openplanetdata-osm`
+is not modified by this repository.
+
+### B0 — consolidated baseline evidence
+
+The 24 December 2026 combined transport/cache matrix is retained under
+[`results/transport-cache-matrix-20261224/`](results/transport-cache-matrix-20261224/README.md)
+with sanitized manifest, report, summaries and normalized trials. It
+establishes the Phase II starting point: Parquetry `1.0-RC7` with
+`coalesced-parallel-8` cache-off reads 628 ms (features) / 282 ms (IDs) for the
+best pre-B1 layout versus DuckDB 608 ms / 249 ms, so equal transport makes the
+readers broadly comparable and layout/page strategy remains the lever to test.
+Historical 23–24 December single-protocol runs remain separate and are not
+mixed with cache-off or explicit-DuckDB-cache results.
+
+### B1 — candidate configuration set
+
+The pre-registered six-file set is
+[`config/uruguay-b1-candidates.csv`](config/uruguay-b1-candidates.csv):
+`uy-producer-baseline` (GeoParquet 1.0, 122880 rows/256 MB, DuckDB writer) plus
+five single-axis candidates: GeoParquet 1.0 at 128 MB/61440 and 64 MB/30720
+rows (DuckDB writer), and GeoParquet 1.1 bbox-covering no-PageIndex files at
+64/30720 rows with 4096, 16384 and 30720 max rows per page. PageIndex, the
+large-geometry threshold, compression and schema are excluded. The generator
+[`scripts/prepare_b1_candidates.py`](scripts/prepare_b1_candidates.py) records
+physical metadata, SHA-256, generation time and symmetric full-record
+validation, and inherits the producer spatial ordering from the pipeline
+manifest:
+
+```bash
+make uruguay-b1-prepare WORK_DIR=/tmp/opd-geoparquet-phase2-uy
+```
+
+### B2 — pre-registered reader protocol
+
+[`config/b1-protocol.json`](config/b1-protocol.json) fixes the primary
+cache-off arm (`coalesced-parallel-8`, 30 ms/500 Mbps controlled localhost
+server, 3 repeats, 0 warmups, DuckDB 2.0.0 plus pinned modified Parquetry
+`ffe7403e45` and official `1.0-RC7`, same six Uruguay windows and order) and the
+secondary cache-on arm. Cold first pass and warm repeats are reported
+separately. Production is sequential: one reader process per candidate and
+operation, zero tolerated mismatches, one controlled server per run. The
+combined report records protocol/manifest SHA-256, resolved settings, candidate
+physical profiles and per-run versions.
+
+### B3 — Uruguay screen (user-run)
+
+Generation and benchmarking are deliberately not launched by repository tests:
+they depend on Docker/PyArrow/DuckDB and are heavy. Prepare and run with:
+
+```bash
+make uruguay-b1-prepare WORK_DIR=/tmp/opd-geoparquet-phase2-uy
+make uruguay-b1-matrix WORK_DIR=/tmp/opd-geoparquet-phase2-uy REPEATS=3
+```
+
+The matrix writes a fresh timestamped `*/b1-report.json` plus `cache-off/` and
+`cache-on/` child reports (`summary.csv`, `comparison.csv`, `report.json`). It
+must show zero mismatches before any comparison is interpreted.
+
+### B4 — independent Argentina validation (user-run)
+
+Before adoption, the leading configuration (and baseline) is regenerated from
+the Argentina PBF through the same producer logic and re-measured on the
+versioned Argentina windows in
+[`config/argentina-b4-windows.csv`](config/argentina-b4-windows.csv), including
+dense urban, sparse rural and national-broad windows:
+
+```bash
+make argentina-b4-prepare AR_WORK_DIR=/tmp/opd-geoparquet-phase2-ar
+make argentina-b4-matrix AR_WORK_DIR=/tmp/opd-geoparquet-phase2-ar REPEATS=3
+```
+
+`argentina-b4-matrix` reuses the B1 candidate config and B2 protocol, writes
+`b4-report.json`, and requires the same zero-mismatch validation. Argentina
+results are independent confirmation; a Uruguay-only winner is not promoted.
+
+### B5 — decision gate (proposal pending confirmation)
+
+No winner or production change is declared at B2. The proposed gate in
+`config/b1-protocol.json` is: adopt only if the candidate robustly improves both
+readers (DuckDB and Parquetry) with zero mismatches on both Uruguay and
+Argentina, no material regression in any operation/mode, and viable generation
+cost; a conservative draft threshold is no regression greater than 5% in any
+primary comparison. Tradeoff or single-reader-only improvement means reject or
+continue research; no winner means keep the current producer baseline and close
+the track explicitly. The 5% threshold is a proposal and must be confirmed by
+the user before ADR-006.
+
+### B6 — proposed producer change (not implemented)
+
+Only after B3/B4 evidence passes the confirmed B5 gate may a minimal producer
+change be proposed in `openplanetdata-osm` under ADR-006. The anticipated shape
+is limited to the winning row-group/page/GeoParquet-version/metadata settings
+in `workflows/utils/geoparquet_layout.py` and the corresponding writer path,
+with producer-pipeline regression tests; no research scripts, candidate
+matrices or speculative settings belong there. This proposal is intentionally
+left unexecuted and `openplanetdata-osm` remains untouched. B7 (published-planet
+re-validation) is not started.

@@ -84,6 +84,39 @@ a sanitized manifest, report, summary and raw trials. Generated GeoParquet
 files and the detailed HTTP request trace remain external. This evidence is a
 new controlled experiment and is not presented as recovered historical output.
 
+The 24 December 2026 transport/cache profile matrix over the Phase II paired
+candidates is under
+`research/05-producer-phase-ii/results/transport-matrix-20261224/`. It retains a
+sanitized manifest, report, aggregate summary and normalized trials for the
+four explicit profiles. Generated GeoParquet files and external run directories
+remain outside the repository. This is a new controlled experiment, not
+recovered historical output; the 23 December 2026 reader-matrix outputs remain
+separate evidence for the legacy sequential transport.
+
+The 24 December 2026 combined transport/cache scope matrix is under
+`research/05-producer-phase-ii/results/transport-cache-matrix-20261224/`. It
+retains sanitized manifest, report, aggregate summary, paired comparisons and
+7,776 normalized trials across 12 deduplicated candidates, six profile/cache
+runs and three readers. Generated GeoParquet files and detailed run directories
+remain outside the repository. This is a separate controlled experiment; it
+does not overwrite or relabel the transport-profile matrix, the row-group
+screen or the legacy 23 December reader matrix.
+
+## New OSM controlled-matrix evidence
+
+The 27–28 December 2026 OpenPlanetData OSM controlled profile matrix is under
+`research/02-reader-benchmarks/evidence/runs/openplanetdata-osm-controlled-matrix-20261227/`.
+The derived package retains one summary CSV (504 rows), all 6,984 per-window
+rows and the 13 archived cache-contaminated retries; raw run manifests, trial
+tables, logs, server metering and validation output remain external. The matrix
+ran 252 jobs across seven workloads (including new 500 m and 250 m tile
+workloads), two operations and 18 configuration arms on the pinned
+187,145,348,219-byte `planet-latest` snapshot (ETag
+`"9e70c356266ae26affcdd00b1ee7d3b9-5578"`). The benchmark working tree was dirty
+at run time (`de2ae82` base revision), so the results are not a clean-tree
+reproduction. The companion report is
+`research/02-reader-benchmarks/reports/OpenPlanetData_OSM_Controlled_Matrix_20261227.md`.
+
 ## Still missing / external
 
 The original planet footer, Argentina raw result bundle, V6.3 integrated archive

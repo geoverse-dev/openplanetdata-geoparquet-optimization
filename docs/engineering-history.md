@@ -99,3 +99,55 @@ Phase II was defined as an independent, not-yet-executed investigation of smalle
 row groups, byte limits, large-geometry grouping, covering/index availability and
 WKB page sizing. No Phase II dataset or result exists.
 
+## 22–24 December 2026 — Phase II Uruguay research
+
+The maintained Phase II tooling generated and validated Uruguay row-group
+candidates with DuckDB 2.0.0 and metered their remote reads through an
+instrumented local Range server. A canonical row-group screen on 22 December
+observed lower feature traffic with smaller row groups but higher ID-read
+overhead and selected no production layout. Subsequent paired GeoParquet 1.1
+`rg64/rp4096` noindex/indexed candidates and a full reader matrix were run on
+23 December. That matrix exposed a benchmark-adapter limitation: Parquetry's
+legacy transport serialized one HTTP request per range, and the adapter did not
+delegate batched range reads.
+
+On 24 December the benchmark adapter gained explicit generic transport profiles
+(`single-sequential`, `coalesced`, `coalesced-parallel-N`), bounded parallel
+execution, strict Range response validation and logical-vs-wire/coalescing/
+overfetch/cache counters. The Phase II scripts and Make targets recorded those
+profiles and reran the three candidates across four profiles with zero result
+mismatches. Coalescing reduced HTTP requests by roughly 5–9x on the many small
+ranges of indexed candidates at modest overfetch; bounded parallelism lowered
+latency without changing wire traffic. The legacy PageIndex slowdown was thus
+largely transport-induced, although indexed candidates still lagged noindex
+controls under improved transport. Cache-on repeated reads showed much lower
+wire traffic and a different interactive ranking, so that case remains
+separate. No producer pipeline, PageIndex, row-group or A3 decision followed.
+The 23 December legacy outputs remain preserved as evidence for the legacy
+sequential transport only.
+On 24 December 2026 the combined scope matrix repeated the full 12-candidate
+deduplicated set across all three transports and both cache modes with explicit
+DuckDB cache settings. Parquetry cache-off latency improved dramatically with
+coalescing and bounded parallelism, making it competitive with DuckDB while
+preserving the earlier rejection of PageIndex and of page-size variants that
+lagged their noindex controls. Cache-on measurements were kept as a separate
+repeated-query scenario, including a DuckDB residual re-fetch caveat for `rg32`.
+No producer pipeline change or layout adoption followed; the next step is a
+smaller pre-registered candidate set isolating row groups, GeoParquet
+covering/version and page size without PageIndex.
+
+## 27–28 December 2026 — OSM controlled profile matrix (A5)
+
+A controlled 252-job reader matrix ran on the pinned 2026-12-27 `planet-latest`
+snapshot (187,145,348,219 bytes). Seven workloads, including new 500 m and 250 m
+ground-square tile queries, were measured for IDs and complete features across
+DuckDB rows/Arrow, Parquetry with three transports and parquet-java under three
+cache profiles. All jobs completed with zero failures and 9,894/9,894
+cross-reader validation matches; 13 early cache-contaminated attempts were
+archived and retried clean. Cold cache-off Parquetry coalescing led selective ID
+reads, DuckDB was competitive on complete features, and cache-on warm repeats
+removed ID transfer bytes for DuckDB and Parquetry while wide feature reads
+still exceeded cache bounds. The benchmark working tree was dirty at run time
+(`de2ae82` base revision), the proxy used synthetic 30 ms / 500 Mbps controls,
+and the shared upstream cache was warm in measured phases; the results are not
+pooled with historical or Overture runs.
