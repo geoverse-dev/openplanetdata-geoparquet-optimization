@@ -35,9 +35,16 @@ pooled with it.
 
 **Provenance caveat:** the benchmark working tree was dirty at run time because
 the A0-A5 implementation changes were not committed. The recorded commit
-identifies the base revision, not the exact executed source tree. Exact
-reproduction requires committing the implementation (or recording a source
-diff fingerprint) and re-running if a clean-tree artifact is required.
+identifies the base revision, not the exact executed source tree.
+
+**Status updated 29 December 2026:** the benchmark implementation has since
+been committed and published on `main` through
+[`4fe30c7`](https://github.com/geoverse-dev/geoparquet-reader-engine-benchmark/commit/4fe30c7ff0d3fdb0436ff7a8288e0f1d59f6e131)
+(PR #6); Spanish documentation was subsequently aligned in `7432cd7` (PR #7).
+The implementation is no longer awaiting a commit. This later checkpoint does
+not retrospectively identify the exact dirty source tree used during the run;
+that historical provenance limitation remains. A new run would only be needed
+if evidence produced from a clean, identified revision is required.
 
 ## 2. Workloads, profiles and matrix dimensions
 
@@ -486,11 +493,14 @@ conditions:
    p50/p95, server requests/bytes, overfetch, cache counters, and separated
    cold/warm phases.
 
-Before publishing a final A5 evidence package, commit the benchmark
-implementation (or record its diff fingerprint), confirm the run tree
-provenance, and archive the sanitized raw matrix artifacts with checksums. No
-additional full-matrix rerun is requested by this report; only consider one if
-a clean-tree reproduction is required.
+The implementation commit and publication are complete as of 29 December 2026
+(`4fe30c7`, PR #6). The report and sanitized derived tables are also published
+in the research repository. Archiving the complete sanitized raw matrix
+artifacts with checksums remains separate from that completed source-code
+checkpoint; raw artifacts remain external as described above. The exact dirty
+run-tree fingerprint was not recorded retrospectively. No additional
+full-matrix rerun is requested by this report; only consider one if a
+clean-tree reproduction is required.
 
 ## Appendix A — Additional phase tables
 
