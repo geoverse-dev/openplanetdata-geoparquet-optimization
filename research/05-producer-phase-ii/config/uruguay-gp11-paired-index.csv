@@ -1,0 +1,5 @@
+candidate,source_candidate,row_group_rows,data_page_size_bytes,max_rows_per_page,write_page_index
+uy-paired-rg64-rp4096-indexed,uy-pipeline-sorted,30720,8388608,4096,true
+uy-paired-rg64-rp4096-noindex,uy-pipeline-sorted,30720,8388608,4096,false
+uy-paired-rg32-rp4096-indexed,uy-pipeline-sorted,16384,8388608,4096,true
+uy-paired-rg32-rp4096-noindex,uy-pipeline-sorted,16384,8388608,4096,false

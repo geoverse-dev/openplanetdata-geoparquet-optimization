@@ -1,0 +1,3 @@
+candidate,row_group_rows,row_group_bytes,data_page_size_bytes
+uy-stage-rg-64,30720,64MB,104857600
+uy-stage-rg-32,16384,32MB,104857600

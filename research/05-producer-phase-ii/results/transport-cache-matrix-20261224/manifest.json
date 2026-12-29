@@ -1,0 +1,1497 @@
+{
+  "schema_version": 2,
+  "created_utc": "2026-12-24T22:39:26Z",
+  "purpose": "Combined transport-profile and cache-profile matrix over Phase II Uruguay candidates",
+  "source_manifest": "gp11-transport-cache-scope-manifest.json",
+  "source_manifest_sha256": "204a5bd940cf305ef9b8c0e175ef553d12f8bbcb20d4bb7737429e33244c4d77",
+  "benchmark_repo_sha": "de2ae8272b18de80d6e60166ffe87a58dc897c5a",
+  "benchmark_repo_dirty": false,
+  "release_version": "1.0-RC7",
+  "duckdb_version": "v2.0.0",
+  "parquetry_modified_version": "ffe7403e45c8df2f64ba283e9f1e7f37526d7c72",
+  "parquetry_release_version": "1.0-RC7",
+  "repeats": 3,
+  "warmups": 0,
+  "delay_ms": 30.0,
+  "mbps": 500.0,
+  "windows": {
+    "montevideo-small": [
+      -56.2,
+      -34.93,
+      -56.14,
+      -34.87
+    ],
+    "montevideo-wide": [
+      -56.35,
+      -35.02,
+      -55.98,
+      -34.7
+    ],
+    "salto": [
+      -58.05,
+      -31.45,
+      -57.9,
+      -31.3
+    ],
+    "punta-del-este": [
+      -55.05,
+      -35.0,
+      -54.9,
+      -34.85
+    ],
+    "durazno": [
+      -56.08,
+      -33.48,
+      -55.93,
+      -33.33
+    ],
+    "regional": [
+      -57.0,
+      -34.9,
+      -55.0,
+      -33.5
+    ]
+  },
+  "profiles": [
+    "single-sequential",
+    "coalesced",
+    "coalesced-parallel-8"
+  ],
+  "cache_modes": [
+    "off",
+    "on"
+  ],
+  "session_protocol": "one process/session per (candidate, operation); repetitions outer, windows inner; warmups 0",
+  "runs": [
+    {
+      "run_label": "single-sequential-cache-off",
+      "transport_profile": "single-sequential",
+      "transport": {
+        "coalesce": false,
+        "gap_bytes": 0,
+        "max_bytes": 0,
+        "parallelism": 1
+      },
+      "cache_mode": "off",
+      "cache_profiles": {
+        "duckdb": {
+          "mode": "off",
+          "engine": "duckdb-httpfs",
+          "settings": {
+            "enable_external_file_cache": "false",
+            "enable_http_metadata_cache": "false",
+            "parquet_metadata_cache": "false",
+            "validate_external_file_cache": "VALIDATE_ALL",
+            "httpfs_connection_caching": "true"
+          }
+        },
+        "parquetry": {
+          "mode": "off",
+          "cache_bytes": 2147483648,
+          "cache_max_read_bytes": 536870912
+        }
+      },
+      "benchmark_repo_sha": "de2ae8272b18de80d6e60166ffe87a58dc897c5a",
+      "benchmark_repo_dirty": false,
+      "repeats": 3,
+      "warmups": 0,
+      "mismatches": {
+        "duckdb": 0,
+        "parquetry_modified": 0,
+        "parquetry_release": 0
+      }
+    },
+    {
+      "run_label": "single-sequential-cache-on",
+      "transport_profile": "single-sequential",
+      "transport": {
+        "coalesce": false,
+        "gap_bytes": 0,
+        "max_bytes": 0,
+        "parallelism": 1
+      },
+      "cache_mode": "on",
+      "cache_profiles": {
+        "duckdb": {
+          "mode": "on",
+          "engine": "duckdb-httpfs",
+          "settings": {
+            "enable_external_file_cache": "true",
+            "enable_http_metadata_cache": "true",
+            "parquet_metadata_cache": "true",
+            "validate_external_file_cache": "NO_VALIDATION",
+            "httpfs_connection_caching": "true"
+          }
+        },
+        "parquetry": {
+          "mode": "on",
+          "cache_bytes": 2147483648,
+          "cache_max_read_bytes": 536870912
+        }
+      },
+      "benchmark_repo_sha": "de2ae8272b18de80d6e60166ffe87a58dc897c5a",
+      "benchmark_repo_dirty": false,
+      "repeats": 3,
+      "warmups": 0,
+      "mismatches": {
+        "duckdb": 0,
+        "parquetry_modified": 0,
+        "parquetry_release": 0
+      }
+    },
+    {
+      "run_label": "coalesced-cache-off",
+      "transport_profile": "coalesced",
+      "transport": {
+        "coalesce": true,
+        "gap_bytes": 65536,
+        "max_bytes": 4194304,
+        "parallelism": 1
+      },
+      "cache_mode": "off",
+      "cache_profiles": {
+        "duckdb": {
+          "mode": "off",
+          "engine": "duckdb-httpfs",
+          "settings": {
+            "enable_external_file_cache": "false",
+            "enable_http_metadata_cache": "false",
+            "parquet_metadata_cache": "false",
+            "validate_external_file_cache": "VALIDATE_ALL",
+            "httpfs_connection_caching": "true"
+          }
+        },
+        "parquetry": {
+          "mode": "off",
+          "cache_bytes": 2147483648,
+          "cache_max_read_bytes": 536870912
+        }
+      },
+      "benchmark_repo_sha": "de2ae8272b18de80d6e60166ffe87a58dc897c5a",
+      "benchmark_repo_dirty": false,
+      "repeats": 3,
+      "warmups": 0,
+      "mismatches": {
+        "duckdb": 0,
+        "parquetry_modified": 0,
+        "parquetry_release": 0
+      }
+    },
+    {
+      "run_label": "coalesced-cache-on",
+      "transport_profile": "coalesced",
+      "transport": {
+        "coalesce": true,
+        "gap_bytes": 65536,
+        "max_bytes": 4194304,
+        "parallelism": 1
+      },
+      "cache_mode": "on",
+      "cache_profiles": {
+        "duckdb": {
+          "mode": "on",
+          "engine": "duckdb-httpfs",
+          "settings": {
+            "enable_external_file_cache": "true",
+            "enable_http_metadata_cache": "true",
+            "parquet_metadata_cache": "true",
+            "validate_external_file_cache": "NO_VALIDATION",
+            "httpfs_connection_caching": "true"
+          }
+        },
+        "parquetry": {
+          "mode": "on",
+          "cache_bytes": 2147483648,
+          "cache_max_read_bytes": 536870912
+        }
+      },
+      "benchmark_repo_sha": "de2ae8272b18de80d6e60166ffe87a58dc897c5a",
+      "benchmark_repo_dirty": false,
+      "repeats": 3,
+      "warmups": 0,
+      "mismatches": {
+        "duckdb": 0,
+        "parquetry_modified": 0,
+        "parquetry_release": 0
+      }
+    },
+    {
+      "run_label": "coalesced-parallel-8-cache-off",
+      "transport_profile": "coalesced-parallel-8",
+      "transport": {
+        "coalesce": true,
+        "gap_bytes": 65536,
+        "max_bytes": 4194304,
+        "parallelism": 8
+      },
+      "cache_mode": "off",
+      "cache_profiles": {
+        "duckdb": {
+          "mode": "off",
+          "engine": "duckdb-httpfs",
+          "settings": {
+            "enable_external_file_cache": "false",
+            "enable_http_metadata_cache": "false",
+            "parquet_metadata_cache": "false",
+            "validate_external_file_cache": "VALIDATE_ALL",
+            "httpfs_connection_caching": "true"
+          }
+        },
+        "parquetry": {
+          "mode": "off",
+          "cache_bytes": 2147483648,
+          "cache_max_read_bytes": 536870912
+        }
+      },
+      "benchmark_repo_sha": "de2ae8272b18de80d6e60166ffe87a58dc897c5a",
+      "benchmark_repo_dirty": false,
+      "repeats": 3,
+      "warmups": 0,
+      "mismatches": {
+        "duckdb": 0,
+        "parquetry_modified": 0,
+        "parquetry_release": 0
+      }
+    },
+    {
+      "run_label": "coalesced-parallel-8-cache-on",
+      "transport_profile": "coalesced-parallel-8",
+      "transport": {
+        "coalesce": true,
+        "gap_bytes": 65536,
+        "max_bytes": 4194304,
+        "parallelism": 8
+      },
+      "cache_mode": "on",
+      "cache_profiles": {
+        "duckdb": {
+          "mode": "on",
+          "engine": "duckdb-httpfs",
+          "settings": {
+            "enable_external_file_cache": "true",
+            "enable_http_metadata_cache": "true",
+            "parquet_metadata_cache": "true",
+            "validate_external_file_cache": "NO_VALIDATION",
+            "httpfs_connection_caching": "true"
+          }
+        },
+        "parquetry": {
+          "mode": "on",
+          "cache_bytes": 2147483648,
+          "cache_max_read_bytes": 536870912
+        }
+      },
+      "benchmark_repo_sha": "de2ae8272b18de80d6e60166ffe87a58dc897c5a",
+      "benchmark_repo_dirty": false,
+      "repeats": 3,
+      "warmups": 0,
+      "mismatches": {
+        "duckdb": 0,
+        "parquetry_modified": 0,
+        "parquetry_release": 0
+      }
+    }
+  ],
+  "source_scope": {
+    "schema_version": 1,
+    "purpose": "combined paired, large-row-group and page-size candidate scope for transport/cache and PageIndex profiling",
+    "query_contract": "all readers use the same physical bbox columns",
+    "source_manifests": [
+      "gp11-paired-manifest.json",
+      "gp11-full-comparison-manifest.json",
+      "gp11-large-rg-comparison-manifest.json",
+      "gp11-pipeline-indexed-manifest.json"
+    ],
+    "interpretation": {
+      "cache_profiles": "cache-off/on are explicit; DuckDB toggles external file, HTTP metadata and Parquet metadata caches",
+      "page_size_scope": "available page-size variants are indexed; PageIndex isolation comes from paired noindex/indexed controls"
+    },
+    "candidates": {
+      "uy-paired-rg32-rp4096-indexed": {
+        "file": "uy-paired-rg32-rp4096-indexed.osm.parquet",
+        "source": "gp11-paired-candidates/uy-paired-rg32-rp4096-indexed.osm.parquet",
+        "source_manifest": "gp11-paired-manifest.json",
+        "source_candidate": "uy-paired-rg32-rp4096-indexed",
+        "aliases": [
+          {
+            "source_manifest": "gp11-pipeline-indexed-manifest.json",
+            "source_candidate": "uy-pipeline-gp11-rg32-rp4096"
+          }
+        ],
+        "physical_profile": {
+          "bytes": 140327700,
+          "sha256": "46cd785e83f977a92e87659af03ed4e67d059b3496d8c9d2d450775cc10c55c8",
+          "rows": 1135214,
+          "row_groups": 70,
+          "row_group_rows_min": 4718,
+          "row_group_rows_max": 16384,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 630,
+          "column_index_chunks": 577,
+          "offset_index_chunks": 630
+        },
+        "settings": {
+          "candidate": "uy-paired-rg32-rp4096-indexed",
+          "source_candidate": "uy-pipeline-sorted",
+          "row_group_rows": "16384",
+          "data_page_size_bytes": "8388608",
+          "max_rows_per_page": "4096",
+          "write_page_index": "true"
+        },
+        "geoparquet": {
+          "version": "1.1.0",
+          "primary_column": "geometry",
+          "geometry_encoding": "WKB",
+          "bbox_covering": {
+            "xmin": [
+              "bbox",
+              "xmin"
+            ],
+            "ymin": [
+              "bbox",
+              "ymin"
+            ],
+            "xmax": [
+              "bbox",
+              "xmax"
+            ],
+            "ymax": [
+              "bbox",
+              "ymax"
+            ]
+          },
+          "status": "passed"
+        },
+        "page_indexes": {
+          "row_groups": 70,
+          "column_chunks": 630,
+          "column_index_chunks": 577,
+          "offset_index_chunks": 630,
+          "fully_indexed_column_chunks": 577,
+          "write_page_index_expected": true,
+          "required_bbox_column_indexes": "passed",
+          "required_bbox_geometry_offset_indexes": "passed"
+        },
+        "logical_validation": {
+          "source_rows": 1135214,
+          "candidate_rows": 1135214,
+          "source_minus_candidate": 0,
+          "candidate_minus_source": 0,
+          "status": "passed"
+        }
+      },
+      "uy-paired-rg32-rp4096-noindex": {
+        "file": "uy-paired-rg32-rp4096-noindex.osm.parquet",
+        "source": "gp11-paired-candidates/uy-paired-rg32-rp4096-noindex.osm.parquet",
+        "source_manifest": "gp11-paired-manifest.json",
+        "source_candidate": "uy-paired-rg32-rp4096-noindex",
+        "aliases": [],
+        "physical_profile": {
+          "bytes": 140452056,
+          "sha256": "2e9ec9e44deb7bb39589705d202fb5ea2ca8043ad7a920dfd719074a242cece4",
+          "rows": 1135214,
+          "row_groups": 70,
+          "row_group_rows_min": 4718,
+          "row_group_rows_max": 16384,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 630,
+          "column_index_chunks": 0,
+          "offset_index_chunks": 0
+        },
+        "settings": {
+          "candidate": "uy-paired-rg32-rp4096-noindex",
+          "source_candidate": "uy-pipeline-sorted",
+          "row_group_rows": "16384",
+          "data_page_size_bytes": "8388608",
+          "max_rows_per_page": "4096",
+          "write_page_index": "false"
+        },
+        "geoparquet": {
+          "version": "1.1.0",
+          "primary_column": "geometry",
+          "geometry_encoding": "WKB",
+          "bbox_covering": {
+            "xmin": [
+              "bbox",
+              "xmin"
+            ],
+            "ymin": [
+              "bbox",
+              "ymin"
+            ],
+            "xmax": [
+              "bbox",
+              "xmax"
+            ],
+            "ymax": [
+              "bbox",
+              "ymax"
+            ]
+          },
+          "status": "passed"
+        },
+        "page_indexes": {
+          "row_groups": 70,
+          "column_chunks": 630,
+          "column_index_chunks": 0,
+          "offset_index_chunks": 0,
+          "fully_indexed_column_chunks": 0,
+          "write_page_index_expected": false,
+          "required_bbox_column_indexes": "absent_as_expected",
+          "required_bbox_geometry_offset_indexes": "absent_as_expected"
+        },
+        "logical_validation": {
+          "source_rows": 1135214,
+          "candidate_rows": 1135214,
+          "source_minus_candidate": 0,
+          "candidate_minus_source": 0,
+          "status": "passed"
+        }
+      },
+      "uy-paired-rg64-rp4096-indexed": {
+        "file": "uy-paired-rg64-rp4096-indexed.osm.parquet",
+        "source": "gp11-paired-candidates/uy-paired-rg64-rp4096-indexed.osm.parquet",
+        "source_manifest": "gp11-paired-manifest.json",
+        "source_candidate": "uy-paired-rg64-rp4096-indexed",
+        "aliases": [
+          {
+            "source_manifest": "gp11-full-comparison-manifest.json",
+            "source_candidate": "uy-paired-rg64-rp4096-indexed"
+          },
+          {
+            "source_manifest": "gp11-pipeline-indexed-manifest.json",
+            "source_candidate": "uy-pipeline-gp11-rg64-rp4096"
+          }
+        ],
+        "physical_profile": {
+          "bytes": 143781982,
+          "sha256": "38b0a5ad899cd80b38d9e5c258e3b498bcd53ec2b28ce32b8e22aa4399dc3781",
+          "rows": 1135214,
+          "row_groups": 37,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 30720,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 333,
+          "column_index_chunks": 305,
+          "offset_index_chunks": 333
+        },
+        "settings": {
+          "candidate": "uy-paired-rg64-rp4096-indexed",
+          "source_candidate": "uy-pipeline-sorted",
+          "row_group_rows": "30720",
+          "data_page_size_bytes": "8388608",
+          "max_rows_per_page": "4096",
+          "write_page_index": "true"
+        },
+        "geoparquet": {
+          "version": "1.1.0",
+          "primary_column": "geometry",
+          "geometry_encoding": "WKB",
+          "bbox_covering": {
+            "xmin": [
+              "bbox",
+              "xmin"
+            ],
+            "ymin": [
+              "bbox",
+              "ymin"
+            ],
+            "xmax": [
+              "bbox",
+              "xmax"
+            ],
+            "ymax": [
+              "bbox",
+              "ymax"
+            ]
+          },
+          "status": "passed"
+        },
+        "page_indexes": {
+          "row_groups": 37,
+          "column_chunks": 333,
+          "column_index_chunks": 305,
+          "offset_index_chunks": 333,
+          "fully_indexed_column_chunks": 305,
+          "write_page_index_expected": true,
+          "required_bbox_column_indexes": "passed",
+          "required_bbox_geometry_offset_indexes": "passed"
+        },
+        "logical_validation": {
+          "source_rows": 1135214,
+          "candidate_rows": 1135214,
+          "source_minus_candidate": 0,
+          "candidate_minus_source": 0,
+          "status": "passed"
+        }
+      },
+      "uy-paired-rg64-rp4096-noindex": {
+        "file": "uy-paired-rg64-rp4096-noindex.osm.parquet",
+        "source": "gp11-paired-candidates/uy-paired-rg64-rp4096-noindex.osm.parquet",
+        "source_manifest": "gp11-paired-manifest.json",
+        "source_candidate": "uy-paired-rg64-rp4096-noindex",
+        "aliases": [
+          {
+            "source_manifest": "gp11-full-comparison-manifest.json",
+            "source_candidate": "uy-paired-rg64-rp4096-noindex"
+          }
+        ],
+        "physical_profile": {
+          "bytes": 143919655,
+          "sha256": "f0de0b0512597ab5609cdd1831184cf16110294bfe7786c92b710f0820d5c167",
+          "rows": 1135214,
+          "row_groups": 37,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 30720,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 333,
+          "column_index_chunks": 0,
+          "offset_index_chunks": 0
+        },
+        "settings": {
+          "candidate": "uy-paired-rg64-rp4096-noindex",
+          "source_candidate": "uy-pipeline-sorted",
+          "row_group_rows": "30720",
+          "data_page_size_bytes": "8388608",
+          "max_rows_per_page": "4096",
+          "write_page_index": "false"
+        },
+        "geoparquet": {
+          "version": "1.1.0",
+          "primary_column": "geometry",
+          "geometry_encoding": "WKB",
+          "bbox_covering": {
+            "xmin": [
+              "bbox",
+              "xmin"
+            ],
+            "ymin": [
+              "bbox",
+              "ymin"
+            ],
+            "xmax": [
+              "bbox",
+              "xmax"
+            ],
+            "ymax": [
+              "bbox",
+              "ymax"
+            ]
+          },
+          "status": "passed"
+        },
+        "page_indexes": {
+          "row_groups": 37,
+          "column_chunks": 333,
+          "column_index_chunks": 0,
+          "offset_index_chunks": 0,
+          "fully_indexed_column_chunks": 0,
+          "write_page_index_expected": false,
+          "required_bbox_column_indexes": "absent_as_expected",
+          "required_bbox_geometry_offset_indexes": "absent_as_expected"
+        },
+        "logical_validation": {
+          "source_rows": 1135214,
+          "candidate_rows": 1135214,
+          "source_minus_candidate": 0,
+          "candidate_minus_source": 0,
+          "status": "passed"
+        }
+      },
+      "uy-producer-baseline": {
+        "file": "uy-producer-baseline.osm.parquet",
+        "source": "gp11-pipeline/uy-pipeline-sorted.osm.parquet",
+        "source_manifest": "gp11-full-comparison-manifest.json",
+        "source_candidate": "uy-producer-baseline",
+        "aliases": [
+          {
+            "source_manifest": "gp11-large-rg-comparison-manifest.json",
+            "source_candidate": "uy-producer-baseline"
+          }
+        ],
+        "physical_profile": {
+          "bytes": 120993040,
+          "sha256": "f96dde7a4f59991b430a84777e8a25e5cd655353f8658dfc6edcde85bee2dbee",
+          "rows": 1135214,
+          "row_groups": 10,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 122880,
+          "created_by": "DuckDB version v2.0.0 (build d54cbbe3df)",
+          "geoparquet_version": "1.0.0",
+          "bbox_covering": null,
+          "column_chunks": 90,
+          "column_index_chunks": 0,
+          "offset_index_chunks": 0
+        },
+        "logical_validation": {
+          "status": "baseline"
+        },
+        "source_physical_profile": {
+          "bytes": 120993040,
+          "sha256": "f96dde7a4f59991b430a84777e8a25e5cd655353f8658dfc6edcde85bee2dbee",
+          "rows": 1135214,
+          "row_groups": 10,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 122880,
+          "created_by": "DuckDB version v2.0.0 (build d54cbbe3df)",
+          "geoparquet_version": "1.0.0",
+          "bbox_covering": null,
+          "column_chunks": 90,
+          "column_index_chunks": 0,
+          "offset_index_chunks": 0
+        }
+      },
+      "uy-optimized-rg122880-rp4096-indexed": {
+        "file": "uy-optimized-rg122880-rp4096-indexed.osm.parquet",
+        "source": "gp11-large-rg-candidates/uy-optimized-rg122880-rp4096-indexed.osm.parquet",
+        "source_manifest": "gp11-large-rg-comparison-manifest.json",
+        "source_candidate": "uy-optimized-rg122880-rp4096-indexed",
+        "aliases": [],
+        "physical_profile": {
+          "bytes": 139408338,
+          "sha256": "f3407fcd8c738c3b4dfb88100ee5f825dd0c7069261224a187c92d2669e266d0",
+          "rows": 1135214,
+          "row_groups": 10,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 122880,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 90,
+          "column_index_chunks": 80,
+          "offset_index_chunks": 90
+        },
+        "logical_validation": {
+          "baseline_rows": 1135214,
+          "candidate_rows": 1135214,
+          "baseline_minus_candidate": 0,
+          "candidate_minus_baseline": 0,
+          "status": "passed"
+        },
+        "source_physical_profile": {
+          "bytes": 139408338,
+          "sha256": "f3407fcd8c738c3b4dfb88100ee5f825dd0c7069261224a187c92d2669e266d0",
+          "rows": 1135214,
+          "row_groups": 10,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 122880,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 90,
+          "column_index_chunks": 80,
+          "offset_index_chunks": 90
+        }
+      },
+      "uy-optimized-rg122880-rp4096-noindex": {
+        "file": "uy-optimized-rg122880-rp4096-noindex.osm.parquet",
+        "source": "gp11-large-rg-candidates/uy-optimized-rg122880-rp4096-noindex.osm.parquet",
+        "source_manifest": "gp11-large-rg-comparison-manifest.json",
+        "source_candidate": "uy-optimized-rg122880-rp4096-noindex",
+        "aliases": [],
+        "physical_profile": {
+          "bytes": 139597535,
+          "sha256": "3e6ffb22f310b1928104ee0334f106daa5dd992567596a1d6cda84a6ec2ed94b",
+          "rows": 1135214,
+          "row_groups": 10,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 122880,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 90,
+          "column_index_chunks": 0,
+          "offset_index_chunks": 0
+        },
+        "logical_validation": {
+          "baseline_rows": 1135214,
+          "candidate_rows": 1135214,
+          "baseline_minus_candidate": 0,
+          "candidate_minus_baseline": 0,
+          "status": "passed"
+        },
+        "source_physical_profile": {
+          "bytes": 139597535,
+          "sha256": "3e6ffb22f310b1928104ee0334f106daa5dd992567596a1d6cda84a6ec2ed94b",
+          "rows": 1135214,
+          "row_groups": 10,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 122880,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 90,
+          "column_index_chunks": 0,
+          "offset_index_chunks": 0
+        }
+      },
+      "uy-pipeline-gp11-rg32-rp1024": {
+        "file": "uy-pipeline-gp11-rg32-rp1024.osm.parquet",
+        "source": "gp11-pipeline-candidates/uy-pipeline-gp11-rg32-rp1024.osm.parquet",
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg32-rp1024",
+        "aliases": [],
+        "physical_profile": {
+          "bytes": 144298401,
+          "sha256": "1b5333e09d4b775909d4e5652852f20276a98a167232c86f58c22c5c183dc15e",
+          "rows": 1135214,
+          "row_groups": 70,
+          "row_group_rows_min": 4718,
+          "row_group_rows_max": 16384,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 630,
+          "column_index_chunks": 566,
+          "offset_index_chunks": 630
+        },
+        "settings": {
+          "candidate": "uy-pipeline-gp11-rg32-rp1024",
+          "source_candidate": "uy-pipeline-sorted",
+          "row_group_rows": "16384",
+          "data_page_size_bytes": "8388608",
+          "max_rows_per_page": "1024"
+        },
+        "geoparquet": {
+          "version": "1.1.0",
+          "primary_column": "geometry",
+          "geometry_encoding": "WKB",
+          "bbox_covering": {
+            "xmin": [
+              "bbox",
+              "xmin"
+            ],
+            "ymin": [
+              "bbox",
+              "ymin"
+            ],
+            "xmax": [
+              "bbox",
+              "xmax"
+            ],
+            "ymax": [
+              "bbox",
+              "ymax"
+            ]
+          },
+          "status": "passed"
+        },
+        "page_indexes": {
+          "row_groups": 70,
+          "column_chunks": 630,
+          "column_index_chunks": 566,
+          "offset_index_chunks": 630,
+          "fully_indexed_column_chunks": 566,
+          "write_page_index_expected": true,
+          "required_bbox_column_indexes": "passed",
+          "required_bbox_geometry_offset_indexes": "passed"
+        },
+        "logical_validation": {
+          "source_rows": 1135214,
+          "candidate_rows": 1135214,
+          "source_minus_candidate": 0,
+          "candidate_minus_source": 0,
+          "status": "passed"
+        }
+      },
+      "uy-pipeline-gp11-rg32-rp16384": {
+        "file": "uy-pipeline-gp11-rg32-rp16384.osm.parquet",
+        "source": "gp11-pipeline-candidates/uy-pipeline-gp11-rg32-rp16384.osm.parquet",
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg32-rp16384",
+        "aliases": [],
+        "physical_profile": {
+          "bytes": 139632515,
+          "sha256": "1b6f0fd1a59043630a2dc2291b5d8c030e5be3da9875fce106eab05e26a33e61",
+          "rows": 1135214,
+          "row_groups": 70,
+          "row_group_rows_min": 4718,
+          "row_group_rows_max": 16384,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 630,
+          "column_index_chunks": 594,
+          "offset_index_chunks": 630
+        },
+        "settings": {
+          "candidate": "uy-pipeline-gp11-rg32-rp16384",
+          "source_candidate": "uy-pipeline-sorted",
+          "row_group_rows": "16384",
+          "data_page_size_bytes": "8388608",
+          "max_rows_per_page": "16384"
+        },
+        "geoparquet": {
+          "version": "1.1.0",
+          "primary_column": "geometry",
+          "geometry_encoding": "WKB",
+          "bbox_covering": {
+            "xmin": [
+              "bbox",
+              "xmin"
+            ],
+            "ymin": [
+              "bbox",
+              "ymin"
+            ],
+            "xmax": [
+              "bbox",
+              "xmax"
+            ],
+            "ymax": [
+              "bbox",
+              "ymax"
+            ]
+          },
+          "status": "passed"
+        },
+        "page_indexes": {
+          "row_groups": 70,
+          "column_chunks": 630,
+          "column_index_chunks": 594,
+          "offset_index_chunks": 630,
+          "fully_indexed_column_chunks": 594,
+          "write_page_index_expected": true,
+          "required_bbox_column_indexes": "passed",
+          "required_bbox_geometry_offset_indexes": "passed"
+        },
+        "logical_validation": {
+          "source_rows": 1135214,
+          "candidate_rows": 1135214,
+          "source_minus_candidate": 0,
+          "candidate_minus_source": 0,
+          "status": "passed"
+        }
+      },
+      "uy-pipeline-gp11-rg32-rp2048": {
+        "file": "uy-pipeline-gp11-rg32-rp2048.osm.parquet",
+        "source": "gp11-pipeline-candidates/uy-pipeline-gp11-rg32-rp2048.osm.parquet",
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg32-rp2048",
+        "aliases": [],
+        "physical_profile": {
+          "bytes": 141563530,
+          "sha256": "eb183ce86e8db757f9c092012b61d7a3e206dc024b1b30bbc051f9ecb7e70058",
+          "rows": 1135214,
+          "row_groups": 70,
+          "row_group_rows_min": 4718,
+          "row_group_rows_max": 16384,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 630,
+          "column_index_chunks": 571,
+          "offset_index_chunks": 630
+        },
+        "settings": {
+          "candidate": "uy-pipeline-gp11-rg32-rp2048",
+          "source_candidate": "uy-pipeline-sorted",
+          "row_group_rows": "16384",
+          "data_page_size_bytes": "8388608",
+          "max_rows_per_page": "2048"
+        },
+        "geoparquet": {
+          "version": "1.1.0",
+          "primary_column": "geometry",
+          "geometry_encoding": "WKB",
+          "bbox_covering": {
+            "xmin": [
+              "bbox",
+              "xmin"
+            ],
+            "ymin": [
+              "bbox",
+              "ymin"
+            ],
+            "xmax": [
+              "bbox",
+              "xmax"
+            ],
+            "ymax": [
+              "bbox",
+              "ymax"
+            ]
+          },
+          "status": "passed"
+        },
+        "page_indexes": {
+          "row_groups": 70,
+          "column_chunks": 630,
+          "column_index_chunks": 571,
+          "offset_index_chunks": 630,
+          "fully_indexed_column_chunks": 571,
+          "write_page_index_expected": true,
+          "required_bbox_column_indexes": "passed",
+          "required_bbox_geometry_offset_indexes": "passed"
+        },
+        "logical_validation": {
+          "source_rows": 1135214,
+          "candidate_rows": 1135214,
+          "source_minus_candidate": 0,
+          "candidate_minus_source": 0,
+          "status": "passed"
+        }
+      },
+      "uy-pipeline-gp11-rg64-rp2048": {
+        "file": "uy-pipeline-gp11-rg64-rp2048.osm.parquet",
+        "source": "gp11-pipeline-candidates/uy-pipeline-gp11-rg64-rp2048.osm.parquet",
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg64-rp2048",
+        "aliases": [],
+        "physical_profile": {
+          "bytes": 145908555,
+          "sha256": "ac964a6f4c892bf8f013d741c9d7c0662fc81536358b58fd999f98b5523e9b71",
+          "rows": 1135214,
+          "row_groups": 37,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 30720,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 333,
+          "column_index_chunks": 299,
+          "offset_index_chunks": 333
+        },
+        "settings": {
+          "candidate": "uy-pipeline-gp11-rg64-rp2048",
+          "source_candidate": "uy-pipeline-sorted",
+          "row_group_rows": "30720",
+          "data_page_size_bytes": "8388608",
+          "max_rows_per_page": "2048"
+        },
+        "geoparquet": {
+          "version": "1.1.0",
+          "primary_column": "geometry",
+          "geometry_encoding": "WKB",
+          "bbox_covering": {
+            "xmin": [
+              "bbox",
+              "xmin"
+            ],
+            "ymin": [
+              "bbox",
+              "ymin"
+            ],
+            "xmax": [
+              "bbox",
+              "xmax"
+            ],
+            "ymax": [
+              "bbox",
+              "ymax"
+            ]
+          },
+          "status": "passed"
+        },
+        "page_indexes": {
+          "row_groups": 37,
+          "column_chunks": 333,
+          "column_index_chunks": 299,
+          "offset_index_chunks": 333,
+          "fully_indexed_column_chunks": 299,
+          "write_page_index_expected": true,
+          "required_bbox_column_indexes": "passed",
+          "required_bbox_geometry_offset_indexes": "passed"
+        },
+        "logical_validation": {
+          "source_rows": 1135214,
+          "candidate_rows": 1135214,
+          "source_minus_candidate": 0,
+          "candidate_minus_source": 0,
+          "status": "passed"
+        }
+      },
+      "uy-pipeline-gp11-rg64-rp30720": {
+        "file": "uy-pipeline-gp11-rg64-rp30720.osm.parquet",
+        "source": "gp11-pipeline-candidates/uy-pipeline-gp11-rg64-rp30720.osm.parquet",
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg64-rp30720",
+        "aliases": [],
+        "physical_profile": {
+          "bytes": 140521113,
+          "sha256": "a65dd0b0f0fead189754cf9db91778e7537912ee72e5392e5ed78f7906170ae3",
+          "rows": 1135214,
+          "row_groups": 37,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 30720,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 333,
+          "column_index_chunks": 313,
+          "offset_index_chunks": 333
+        },
+        "settings": {
+          "candidate": "uy-pipeline-gp11-rg64-rp30720",
+          "source_candidate": "uy-pipeline-sorted",
+          "row_group_rows": "30720",
+          "data_page_size_bytes": "8388608",
+          "max_rows_per_page": "30720"
+        },
+        "geoparquet": {
+          "version": "1.1.0",
+          "primary_column": "geometry",
+          "geometry_encoding": "WKB",
+          "bbox_covering": {
+            "xmin": [
+              "bbox",
+              "xmin"
+            ],
+            "ymin": [
+              "bbox",
+              "ymin"
+            ],
+            "xmax": [
+              "bbox",
+              "xmax"
+            ],
+            "ymax": [
+              "bbox",
+              "ymax"
+            ]
+          },
+          "status": "passed"
+        },
+        "page_indexes": {
+          "row_groups": 37,
+          "column_chunks": 333,
+          "column_index_chunks": 313,
+          "offset_index_chunks": 333,
+          "fully_indexed_column_chunks": 313,
+          "write_page_index_expected": true,
+          "required_bbox_column_indexes": "passed",
+          "required_bbox_geometry_offset_indexes": "passed"
+        },
+        "logical_validation": {
+          "source_rows": 1135214,
+          "candidate_rows": 1135214,
+          "source_minus_candidate": 0,
+          "candidate_minus_source": 0,
+          "status": "passed"
+        }
+      }
+    },
+    "comparison_pairs": [
+      {
+        "label": "full_noindex_vs_baseline",
+        "baseline": "uy-producer-baseline",
+        "variant": "uy-paired-rg64-rp4096-noindex",
+        "interpretation": "combined writer/layout/GeoParquet 1.1 bbox-covering effect at rg64/rp4096"
+      },
+      {
+        "label": "full_page_index",
+        "baseline": "uy-paired-rg64-rp4096-noindex",
+        "variant": "uy-paired-rg64-rp4096-indexed",
+        "interpretation": "isolated PageIndex effect at rg64/rp4096"
+      },
+      {
+        "label": "large_rg_noindex_vs_baseline",
+        "baseline": "uy-producer-baseline",
+        "variant": "uy-optimized-rg122880-rp4096-noindex",
+        "interpretation": "combined layout/GeoParquet 1.1 effect at producer row-group size"
+      },
+      {
+        "label": "large_rg_page_index",
+        "baseline": "uy-optimized-rg122880-rp4096-noindex",
+        "variant": "uy-optimized-rg122880-rp4096-indexed",
+        "interpretation": "isolated PageIndex effect at rg122880/rp4096"
+      },
+      {
+        "label": "rg32_noindex_vs_baseline",
+        "baseline": "uy-producer-baseline",
+        "variant": "uy-paired-rg32-rp4096-noindex",
+        "interpretation": "combined layout/GeoParquet 1.1 effect at rg32/rp4096"
+      },
+      {
+        "label": "rg32_page_index",
+        "baseline": "uy-paired-rg32-rp4096-noindex",
+        "variant": "uy-paired-rg32-rp4096-indexed",
+        "interpretation": "isolated PageIndex effect at rg32/rp4096"
+      },
+      {
+        "label": "rg32_vs_rg64_noindex",
+        "baseline": "uy-paired-rg64-rp4096-noindex",
+        "variant": "uy-paired-rg32-rp4096-noindex",
+        "interpretation": "row-group-size effect without PageIndex"
+      },
+      {
+        "label": "rg32_vs_rg64_indexed",
+        "baseline": "uy-paired-rg64-rp4096-indexed",
+        "variant": "uy-paired-rg32-rp4096-indexed",
+        "interpretation": "row-group-size effect with PageIndex (page-size candidates are indexed)"
+      },
+      {
+        "label": "page_size_rg32_rp1024_vs_rp4096",
+        "baseline": "uy-paired-rg32-rp4096-indexed",
+        "variant": "uy-pipeline-gp11-rg32-rp1024",
+        "interpretation": "page-size effect in indexed rg32 files"
+      },
+      {
+        "label": "page_size_rg32_rp2048_vs_rp4096",
+        "baseline": "uy-paired-rg32-rp4096-indexed",
+        "variant": "uy-pipeline-gp11-rg32-rp2048",
+        "interpretation": "page-size effect in indexed rg32 files"
+      },
+      {
+        "label": "page_size_rg32_rp16384_vs_rp4096",
+        "baseline": "uy-paired-rg32-rp4096-indexed",
+        "variant": "uy-pipeline-gp11-rg32-rp16384",
+        "interpretation": "page-size effect in indexed rg32 files"
+      },
+      {
+        "label": "page_size_rg64_rp2048_vs_rp4096",
+        "baseline": "uy-paired-rg64-rp4096-indexed",
+        "variant": "uy-pipeline-gp11-rg64-rp2048",
+        "interpretation": "page-size effect in indexed rg64 files"
+      },
+      {
+        "label": "page_size_rg64_rp30720_vs_rp4096",
+        "baseline": "uy-paired-rg64-rp4096-indexed",
+        "variant": "uy-pipeline-gp11-rg64-rp30720",
+        "interpretation": "page-size effect in indexed rg64 files"
+      }
+    ],
+    "source_aliases": [
+      {
+        "source_manifest": "gp11-full-comparison-manifest.json",
+        "source_candidate": "uy-paired-rg64-rp4096-indexed",
+        "canonical": "uy-paired-rg64-rp4096-indexed"
+      },
+      {
+        "source_manifest": "gp11-full-comparison-manifest.json",
+        "source_candidate": "uy-paired-rg64-rp4096-noindex",
+        "canonical": "uy-paired-rg64-rp4096-noindex"
+      },
+      {
+        "source_manifest": "gp11-full-comparison-manifest.json",
+        "source_candidate": "uy-producer-baseline",
+        "canonical": "uy-producer-baseline"
+      },
+      {
+        "source_manifest": "gp11-large-rg-comparison-manifest.json",
+        "source_candidate": "uy-optimized-rg122880-rp4096-indexed",
+        "canonical": "uy-optimized-rg122880-rp4096-indexed"
+      },
+      {
+        "source_manifest": "gp11-large-rg-comparison-manifest.json",
+        "source_candidate": "uy-optimized-rg122880-rp4096-noindex",
+        "canonical": "uy-optimized-rg122880-rp4096-noindex"
+      },
+      {
+        "source_manifest": "gp11-large-rg-comparison-manifest.json",
+        "source_candidate": "uy-producer-baseline",
+        "canonical": "uy-producer-baseline"
+      },
+      {
+        "source_manifest": "gp11-paired-manifest.json",
+        "source_candidate": "uy-paired-rg32-rp4096-indexed",
+        "canonical": "uy-paired-rg32-rp4096-indexed"
+      },
+      {
+        "source_manifest": "gp11-paired-manifest.json",
+        "source_candidate": "uy-paired-rg32-rp4096-noindex",
+        "canonical": "uy-paired-rg32-rp4096-noindex"
+      },
+      {
+        "source_manifest": "gp11-paired-manifest.json",
+        "source_candidate": "uy-paired-rg64-rp4096-indexed",
+        "canonical": "uy-paired-rg64-rp4096-indexed"
+      },
+      {
+        "source_manifest": "gp11-paired-manifest.json",
+        "source_candidate": "uy-paired-rg64-rp4096-noindex",
+        "canonical": "uy-paired-rg64-rp4096-noindex"
+      },
+      {
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg32-rp1024",
+        "canonical": "uy-pipeline-gp11-rg32-rp1024"
+      },
+      {
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg32-rp16384",
+        "canonical": "uy-pipeline-gp11-rg32-rp16384"
+      },
+      {
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg32-rp2048",
+        "canonical": "uy-pipeline-gp11-rg32-rp2048"
+      },
+      {
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg32-rp4096",
+        "canonical": "uy-paired-rg32-rp4096-indexed"
+      },
+      {
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg64-rp2048",
+        "canonical": "uy-pipeline-gp11-rg64-rp2048"
+      },
+      {
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg64-rp30720",
+        "canonical": "uy-pipeline-gp11-rg64-rp30720"
+      },
+      {
+        "source_manifest": "gp11-pipeline-indexed-manifest.json",
+        "source_candidate": "uy-pipeline-gp11-rg64-rp4096",
+        "canonical": "uy-paired-rg64-rp4096-indexed"
+      }
+    ]
+  }
+}

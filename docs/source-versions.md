@@ -8,6 +8,8 @@
 | Reader benchmark historical baseline | `01a3a9f5ae2e4110fa6f4f742c776794faf994bf` | Recorded by run manifests; working tree was dirty |
 | Reader benchmark pre-merge | `b186e7f6e440fa3a4b03f307ea7c3c58c48ac92e` | Final feature-branch revision |
 | Reader benchmark current OSM merge | `015d73ebf786ae898513a0830c0a186de629b427` | PR #4 squash merge on `main` |
+| Reader benchmark Phase II transport adapter | `de2ae8272b18de80d6e60166ffe87a58dc897c5a` | Clean `main` revision used by the 24 December 2026 transport/cache profile matrix |
+| Reader benchmark OSM A5 matrix base | `de2ae8272b18de80d6e60166ffe87a58dc897c5a` | Recorded base revision; working tree was dirty during the 27–28 December 2026 matrix |
 | Parquetry used by historical global reader comparison | `ffe7403e45c8df2f64ba283e9f1e7f37526d7c72` | Project record; run manifests do not independently encode it |
 | Parquetry upstream comparison | `a695f4bea6d9bb4102502e3420c3ac9675489217` | Regression/performance evidence |
 | Parquetry V6.3 | `eec93b22e8698b20498bbfe46af8fe12aedf2658` | Regression baseline evidence |

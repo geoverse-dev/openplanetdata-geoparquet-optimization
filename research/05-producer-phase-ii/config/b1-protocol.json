@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "Pre-registered Track B1/B2 protocol for isolating row-group, GeoParquet covering/version and page-size effects without PageIndex.",
+  "candidate_config": "config/uruguay-b1-candidates.csv",
+  "primary": {
+    "cache_mode": "off",
+    "transport_profile": "coalesced-parallel-8",
+    "repeats": 3,
+    "warmups": 0,
+    "delay_ms": 30.0,
+    "mbps": 500.0,
+    "readers": ["duckdb", "parquetry-ffe7403e45", "parquetry-1.0-RC7"]
+  },
+  "secondary": {
+    "cache_mode": "on",
+    "transport_profile": "coalesced-parallel-8",
+    "repeats": 3,
+    "warmups": 0,
+    "delay_ms": 30.0,
+    "mbps": 500.0,
+    "interpretation": "Cold first pass and warm repeats are reported separately; cache-on is not mixed with cache-off layout evidence."
+  },
+  "validation": {
+    "window_source": "builtin Uruguay windows for B3; config/argentina-b4-windows.csv for independent B4 validation",
+    "required_mismatches": 0,
+    "require_both_readers_for_adoption": true,
+    "proposed_max_regression_pct": 5.0,
+    "proposed_threshold_status": "proposal only; must be confirmed explicitly before ADR-006 and B6"
+  },
+  "excluded_axes": [
+    "PageIndex (known negative for Parquetry, neutral for DuckDB; only an indexed control may be added later)",
+    "large-geometry threshold (1 degree)",
+    "compression and schema"
+  ]
+}

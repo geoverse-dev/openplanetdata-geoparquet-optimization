@@ -1,0 +1,9 @@
+candidate,row_group_rows,row_group_bytes,data_page_size_bytes
+uy-rg-64-page-100m,30720,64MB,104857600
+uy-rg-64-page-16m,30720,64MB,16777216
+uy-rg-64-page-8m,30720,64MB,8388608
+uy-rg-64-page-4m,30720,64MB,4194304
+uy-rg-32-page-100m,16384,32MB,104857600
+uy-rg-32-page-16m,16384,32MB,16777216
+uy-rg-32-page-8m,16384,32MB,8388608
+uy-rg-32-page-4m,16384,32MB,4194304

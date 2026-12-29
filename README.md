@@ -2,13 +2,17 @@
 
 Research and engineering record for efficient remote access to planet-scale OpenStreetMap GeoParquet. Initial historical consolidation, December 2026.
 
+The [29 December research checkpoint](docs/CHECKPOINT-2026-12-29.md) summarizes
+the completed global benchmark and Uruguay experiments, their conclusions,
+limitations and the remaining producer decision gate.
+
 | Workstream | Status |
 |---|---|
 | [Phase I producer layout](research/01-producer-phase-i/README.md) | Implemented upstream (project record) |
 | [External reader benchmark references](research/02-reader-benchmarks/README.md) | Historical reports |
 | [Parquetry](research/03-parquetry/README.md) | V6.4 accepted with caveats |
 | [GeoServer Cloud](research/04-geoserver-cloud/README.md) | WFS/WMS/WMTS validated with caveats |
-| [Phase II](research/05-producer-phase-ii/README.md) | Proposed, not executed |
+| [Phase II](research/05-producer-phase-ii/README.md) | Uruguay row-group screen, transport-profile and combined transport/cache matrices completed; no production decision |
 
 Original archives are preserved; extracted scripts and derived Markdown/CSV are explicitly distinguished. [Evidence inventory](EVIDENCE.md) lists provenance and missing items. [Decisions](decisions/README.md), [reproducibility](docs/reproducibility.md) and the [publication checklist](docs/evidence-publication-checklist.md) govern future additions. The separate reader benchmark repository remains canonical for its code and runs.
 
@@ -46,5 +50,5 @@ claims without copying entire source trees or generated datasets.
 - **Missing:** referenced historical material that has not been located and must
   not be reconstructed as if it were original.
 
-No implementation changes or new benchmark executions were performed during this consolidation. Evidence was sanitized to replace local user paths with neutral placeholders. Review third-party redistribution rights before public push. This repository is licensed under the [Apache License 2.0](LICENSE); third-party artifacts retain their own applicable terms.
+The initial consolidation performed no implementation changes or new benchmark executions; later Phase II entries record their own controlled runs and code revisions. Historical evidence was sanitized to replace local user paths with neutral placeholders. Review third-party redistribution rights before public push. This repository is licensed under the [Apache License 2.0](LICENSE); third-party artifacts retain their own applicable terms.
 

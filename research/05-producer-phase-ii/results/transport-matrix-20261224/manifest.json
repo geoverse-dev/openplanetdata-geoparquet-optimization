@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-24T19:00:10Z",
+  "purpose": "Controlled transport-profile and cache-profile matrix for Phase II Uruguay candidates",
+  "source_manifest": "gp11-full-comparison-manifest.json",
+  "source_manifest_sha256": "41a9300211f0767ba53d90c173367b0fd6bb07fcb4077b211c46745088327970",
+  "benchmark_repo_sha": "de2ae8272b18de80d6e60166ffe87a58dc897c5a",
+  "benchmark_repo_dirty": false,
+  "parquetry_modified_version": "ffe7403e45c8df2f64ba283e9f1e7f37526d7c72",
+  "parquetry_release_version": "1.0-RC7",
+  "delay_ms": null,
+  "mbps": null,
+  "repeats": 3,
+  "windows": null,
+  "source_candidates": {
+    "schema_version": 1,
+    "purpose": "producer baseline vs complete RG64/RP4096 GeoParquet 1.1 candidates",
+    "query_contract": "all readers use the same physical bbox columns",
+    "interpretation": {
+      "optimized_noindex_vs_baseline": "combined writer/layout/GeoParquet 1.1 effect",
+      "optimized_indexed_vs_noindex": "isolated PageIndex effect"
+    },
+    "source_manifests": [
+      "gp11-pipeline-manifest.json",
+      "gp11-paired-manifest.json"
+    ],
+    "candidates": {
+      "uy-producer-baseline": {
+        "file": "uy-producer-baseline.osm.parquet",
+        "source": "gp11-pipeline/uy-pipeline-sorted.osm.parquet",
+        "physical_profile": {
+          "bytes": 120993040,
+          "sha256": "f96dde7a4f59991b430a84777e8a25e5cd655353f8658dfc6edcde85bee2dbee",
+          "rows": 1135214,
+          "row_groups": 10,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 122880,
+          "created_by": "DuckDB version v2.0.0 (build d54cbbe3df)",
+          "geoparquet_version": "1.0.0",
+          "bbox_covering": null,
+          "column_chunks": 90,
+          "column_index_chunks": 0,
+          "offset_index_chunks": 0
+        },
+        "logical_validation": {
+          "status": "baseline"
+        }
+      },
+      "uy-optimized-rg64-rp4096-noindex": {
+        "file": "uy-optimized-rg64-rp4096-noindex.osm.parquet",
+        "source": "gp11-paired-candidates/uy-paired-rg64-rp4096-noindex.osm.parquet",
+        "physical_profile": {
+          "bytes": 143919655,
+          "sha256": "f0de0b0512597ab5609cdd1831184cf16110294bfe7786c92b710f0820d5c167",
+          "rows": 1135214,
+          "row_groups": 37,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 30720,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 333,
+          "column_index_chunks": 0,
+          "offset_index_chunks": 0
+        },
+        "logical_validation": {
+          "baseline_rows": 1135214,
+          "candidate_rows": 1135214,
+          "baseline_minus_candidate": 0,
+          "candidate_minus_baseline": 0,
+          "status": "passed"
+        }
+      },
+      "uy-optimized-rg64-rp4096-indexed": {
+        "file": "uy-optimized-rg64-rp4096-indexed.osm.parquet",
+        "source": "gp11-paired-candidates/uy-paired-rg64-rp4096-indexed.osm.parquet",
+        "physical_profile": {
+          "bytes": 143781982,
+          "sha256": "38b0a5ad899cd80b38d9e5c258e3b498bcd53ec2b28ce32b8e22aa4399dc3781",
+          "rows": 1135214,
+          "row_groups": 37,
+          "row_group_rows_min": 29294,
+          "row_group_rows_max": 30720,
+          "created_by": "parquet-cpp-arrow version 25.0.1",
+          "geoparquet_version": "1.1.0",
+          "bbox_covering": {
+            "bbox": {
+              "xmin": [
+                "bbox",
+                "xmin"
+              ],
+              "ymin": [
+                "bbox",
+                "ymin"
+              ],
+              "xmax": [
+                "bbox",
+                "xmax"
+              ],
+              "ymax": [
+                "bbox",
+                "ymax"
+              ]
+            }
+          },
+          "column_chunks": 333,
+          "column_index_chunks": 305,
+          "offset_index_chunks": 333
+        },
+        "logical_validation": {
+          "baseline_rows": 1135214,
+          "candidate_rows": 1135214,
+          "baseline_minus_candidate": 0,
+          "candidate_minus_baseline": 0,
+          "status": "passed"
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_label": "20261224T1824Z-full-single-sequential-cache-off",
+      "transport_profile": "single-sequential",
+      "transport": {
+        "coalesce": false,
+        "gap_bytes": 0,
+        "max_bytes": 0,
+        "parallelism": 1
+      },
+      "cache_profile": {
+        "mode": "off",
+        "cache_bytes": 2147483648,
+        "cache_max_read_bytes": 536870912
+      }
+    },
+    {
+      "run_label": "20261224T1824Z-full-coalesced-cache-off",
+      "transport_profile": "coalesced",
+      "transport": {
+        "coalesce": true,
+        "gap_bytes": 65536,
+        "max_bytes": 4194304,
+        "parallelism": 1
+      },
+      "cache_profile": {
+        "mode": "off",
+        "cache_bytes": 2147483648,
+        "cache_max_read_bytes": 536870912
+      }
+    },
+    {
+      "run_label": "20261224T1824Z-full-coalesced-parallel8-cache-off",
+      "transport_profile": "coalesced-parallel-8",
+      "transport": {
+        "coalesce": true,
+        "gap_bytes": 65536,
+        "max_bytes": 4194304,
+        "parallelism": 8
+      },
+      "cache_profile": {
+        "mode": "off",
+        "cache_bytes": 2147483648,
+        "cache_max_read_bytes": 536870912
+      }
+    },
+    {
+      "run_label": "20261224T1824Z-full-coalesced-parallel8-cache-on",
+      "transport_profile": "coalesced-parallel-8",
+      "transport": {
+        "coalesce": true,
+        "gap_bytes": 65536,
+        "max_bytes": 4194304,
+        "parallelism": 8
+      },
+      "cache_profile": {
+        "mode": "on",
+        "cache_bytes": 2147483648,
+        "cache_max_read_bytes": 536870912
+      }
+    }
+  ]
+}

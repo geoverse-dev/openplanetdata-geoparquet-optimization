@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-23T00:02:45Z",
+  "source": {
+    "url": "https://download.openplanetdata.com/osm/countries/UY/geoparquet/v1/UY-latest.osm.parquet",
+    "bytes": 136915175,
+    "etag": "\"f9d9fb8cec55ac0e0a2e703845ea7dc7-5\"",
+    "last_modified": "Tue, 22 Dec 2026 11:14:09 GMT",
+    "accept_ranges": "bytes",
+    "sha256": "71f0fe10dec18c1ec0e3a7b93a58a421de459ab8e5ca17227cf2d8df6b64e08f",
+    "local_name": "UY-latest.osm.parquet"
+  },
+  "duckdb": {
+    "requested": "v2.0.0",
+    "reported": "v2.0.0"
+  },
+  "config": "uruguay-row-groups.csv",
+  "memory": "8GB",
+  "threads": 4,
+  "candidates": {
+    "uy-baseline": {
+      "settings": {
+        "candidate": "uy-baseline",
+        "row_group_rows": "122880",
+        "row_group_bytes": "256MB",
+        "data_page_size_bytes": "104857600"
+      },
+      "file": "uy-baseline.osm.parquet",
+      "bytes": 136930507,
+      "sha256": "b5c473d12c854c7cf3217c25c490da0b22f1c3dd5c2d0b4f6b4a3883c7c1c136",
+      "generation_seconds": null,
+      "validation": {
+        "source_rows": 1131167,
+        "candidate_rows": 1131167,
+        "source_minus_candidate": 0,
+        "candidate_minus_source": 0,
+        "schema_equal": true,
+        "geo_metadata_equal": true,
+        "geo_metadata_sha256": "3cc44ef4a4e4dbda8dd23e63fb5be48be5851c91e370ac51f705c22aa202680b",
+        "status": "passed"
+      },
+      "physical": {
+        "row_groups": 10,
+        "column_chunks_compressed_bytes": 136908519,
+        "max_row_group_rows": 122880,
+        "max_row_group_bytes": 47523893
+      }
+    },
+    "uy-rg-128": {
+      "settings": {
+        "candidate": "uy-rg-128",
+        "row_group_rows": "61440",
+        "row_group_bytes": "128MB",
+        "data_page_size_bytes": "104857600"
+      },
+      "file": "uy-rg-128.osm.parquet",
+      "bytes": 137524262,
+      "sha256": "4e6c8c8cbf9227365120641848b192fc54a6ddb96bd62a25ce065de25e1e1ecc",
+      "generation_seconds": null,
+      "validation": {
+        "source_rows": 1131167,
+        "candidate_rows": 1131167,
+        "source_minus_candidate": 0,
+        "candidate_minus_source": 0,
+        "schema_equal": true,
+        "geo_metadata_equal": true,
+        "geo_metadata_sha256": "3cc44ef4a4e4dbda8dd23e63fb5be48be5851c91e370ac51f705c22aa202680b",
+        "status": "passed"
+      },
+      "physical": {
+        "row_groups": 19,
+        "column_chunks_compressed_bytes": 137490260,
+        "max_row_group_rows": 61440,
+        "max_row_group_bytes": 35075254
+      }
+    },
+    "uy-rg-64": {
+      "settings": {
+        "candidate": "uy-rg-64",
+        "row_group_rows": "30720",
+        "row_group_bytes": "64MB",
+        "data_page_size_bytes": "104857600"
+      },
+      "file": "uy-rg-64.osm.parquet",
+      "bytes": 138522521,
+      "sha256": "f182e0cf386769d67b8d417289e9214b4abea3b2746b902257ac741a544653ce",
+      "generation_seconds": null,
+      "validation": {
+        "source_rows": 1131167,
+        "candidate_rows": 1131167,
+        "source_minus_candidate": 0,
+        "candidate_minus_source": 0,
+        "schema_equal": true,
+        "geo_metadata_equal": true,
+        "geo_metadata_sha256": "3cc44ef4a4e4dbda8dd23e63fb5be48be5851c91e370ac51f705c22aa202680b",
+        "status": "passed"
+      },
+      "physical": {
+        "row_groups": 37,
+        "column_chunks_compressed_bytes": 138462986,
+        "max_row_group_rows": 30720,
+        "max_row_group_bytes": 35075254
+      }
+    },
+    "uy-rg-32": {
+      "settings": {
+        "candidate": "uy-rg-32",
+        "row_group_rows": "16384",
+        "row_group_bytes": "32MB",
+        "data_page_size_bytes": "104857600"
+      },
+      "file": "uy-rg-32.osm.parquet",
+      "bytes": 139913182,
+      "sha256": "ed6e266a2f7b5ba971dcb239b5ee886ab25a1645aad958e7781be848c41b248e",
+      "generation_seconds": null,
+      "validation": {
+        "source_rows": 1131167,
+        "candidate_rows": 1131167,
+        "source_minus_candidate": 0,
+        "candidate_minus_source": 0,
+        "schema_equal": true,
+        "geo_metadata_equal": true,
+        "geo_metadata_sha256": "3cc44ef4a4e4dbda8dd23e63fb5be48be5851c91e370ac51f705c22aa202680b",
+        "status": "passed"
+      },
+      "physical": {
+        "row_groups": 70,
+        "column_chunks_compressed_bytes": 139811540,
+        "max_row_group_rows": 16384,
+        "max_row_group_bytes": 31024760
+      }
+    }
+  }
+}

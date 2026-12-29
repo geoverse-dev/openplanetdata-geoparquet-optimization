@@ -1,0 +1,5 @@
+candidate,row_group_rows,row_group_bytes,data_page_size_bytes
+uy-baseline,122880,256MB,104857600
+uy-rg-128,61440,128MB,104857600
+uy-rg-64,30720,64MB,104857600
+uy-rg-32,16384,32MB,104857600
