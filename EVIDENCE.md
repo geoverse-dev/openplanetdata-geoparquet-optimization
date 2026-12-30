@@ -30,6 +30,7 @@ Evidence files copied from available conversation attachments; ZIP integrity che
 | p41-upstream.log | 288156 | 6304fd737561fcc95ccb7afde75b5f596b25e129e000f3e9211580e93ad112ec |
 | p41-v64.log | 280110 | 697a489eda9b4928781cc08b12ff8c8f11171133ef793007ad208cac10095d06 |
 | parquetry-v6.2.2-regression-audit.zip | 7279165 | 61cc81c06520b7b2f0faccc1cc6fafdd2299208e86d114f7f4995ee5ea23becf |
+| parquetry-v6.3-regression-audit.zip | 8120446 | a5cbea165b2717b45ce482bc24392727149037a2e04e90fde96b285067afa210 |
 | parquetry-validation-20261219T175757Z.zip | 21513607 | 26f7a26e3f1195504667f1e2d399c3d4e28e4e2829c1fc9a15686d8ec00be235 |
 | parquetry-validation-20261219T180643Z.zip | 130760 | c83fddd3db248507dd1d2663164c3d1483aa5c494132faa665c05536979a52ee |
 | preparation.zip | 11265 | 7cab10e6e8c8d2fdf083e3b5d95c9240e50b06245784b5b1de7ec1924c5e867b |
@@ -119,8 +120,12 @@ reproduction. The companion report is
 
 ## Still missing / external
 
-The original planet footer, Argentina raw result bundle, V6.3 integrated archive
-and final V6.3 audit archive were not located. Do not fabricate them.
+The original planet footer, Argentina raw result bundle and V6.3 integrated
+archive were not located. The final V6.3 regression audit was recovered on
+29 December 2026; its sanitized copy is now in `research/03-parquetry/evidence/`.
+The recovered archive describes an uncommitted stabilization patch at audit
+time, not a new test execution or proof of the later V6.3 commit's exact tree.
+Do not fabricate the remaining missing artifacts.
 
 The table above predates the expanded recovery. `SHA256SUMS` is the authoritative
 complete hash inventory for every current repository file; directory-specific
