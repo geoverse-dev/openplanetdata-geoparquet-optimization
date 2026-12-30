@@ -1,5 +1,17 @@
 # Changelog
 
+## V6.3 historical audit recovery — 2026-12-29
+
+- Recovered the previously missing final V6.3 regression audit from the local
+  development archive; retained all 3,249 textual members in a sanitized ZIP.
+- Neutralized local home/user references and locale properties, normalized ZIP
+  metadata and regenerated internal checksums; verified ZIP integrity, member
+  hashes and XML readability.
+- Preserved the report's uncommitted-patch provenance and historical failures
+  and limitations. No new benchmark or test execution is claimed.
+- Updated evidence inventory, provenance and Parquetry research documentation;
+  the separate V6.3 integrated archive is still missing.
+
 ## OSM controlled profile matrix — 2026-12-27/28
 
 - Ran the 252-job A5 controlled matrix across seven workloads (including new
